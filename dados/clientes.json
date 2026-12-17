@@ -1,0 +1,72 @@
+{
+  "clientes": [
+    { "id": "c01", "razaoSocial": "Cantina Pé de Jatobá", "segmento": "restaurante", "clienteDesde": "2023-03-14", "plano": "contrato mensal", "contatos": ["Marcos", "Patrícia"] },
+    { "id": "c02", "razaoSocial": "Mercado Três Ipês", "segmento": "mercado", "clienteDesde": "2022-08-01", "plano": "contrato mensal", "contatos": ["Sônia", "Diego"] },
+    { "id": "c03", "razaoSocial": "Clínica Vértice Saúde", "segmento": "clínica", "clienteDesde": "2024-02-20", "plano": "contrato mensal", "contatos": ["Dra. Helena", "Wagner"] },
+    { "id": "c04", "razaoSocial": "Padaria Grão Alvorada", "segmento": "padaria", "clienteDesde": "2025-06-10", "plano": "avulso", "contatos": ["Marcos", "Luzia"] },
+    { "id": "c05", "razaoSocial": "Hotel Pousada Sete Lagoas Azuis", "segmento": "hotel", "clienteDesde": "2021-11-05", "plano": "contrato mensal", "contatos": ["Renata"] },
+    { "id": "c06", "razaoSocial": "Açougue Boi Caiçara", "segmento": "açougue", "clienteDesde": "2024-09-12", "plano": "avulso", "contatos": ["Edson"] },
+    { "id": "c07", "razaoSocial": "Sorveteria Gelo de Cumbaru", "segmento": "sorveteria", "clienteDesde": "2023-10-30", "plano": "contrato mensal", "contatos": ["Bianca", "Tiago"] },
+    { "id": "c08", "razaoSocial": "Bistrô Quintal Seriema", "segmento": "restaurante", "clienteDesde": "2026-12-10", "plano": "avulso", "contatos": ["Fernanda"] }
+  ],
+  "pedidos": [
+    { "id": "OS-1021", "clienteId": "c01", "data": "2026-09-18", "equipamento": "câmara fria de carnes", "servico": "manutenção preventiva", "status": "concluido", "valor": 480, "tecnico": "Joel" },
+    { "id": "OS-1088", "clienteId": "c01", "data": "2026-10-22", "equipamento": "câmara fria de carnes", "servico": "troca do motor do ventilador do evaporador", "status": "concluido", "valor": 1240, "tecnico": "Joel" },
+    { "id": "OS-1142", "clienteId": "c01", "data": "2026-11-19", "equipamento": "balcão refrigerado da saladeira", "servico": "recarga de gás R-290 e teste de vazamento", "status": "concluido", "valor": 690, "tecnico": "Lia" },
+    { "id": "OS-1197", "clienteId": "c01", "data": "2026-12-17", "equipamento": "câmara fria de carnes", "servico": "visita de retorno: ruído no evaporador", "status": "agendado", "valor": 0, "tecnico": "Joel" },
+
+    { "id": "OS-0977", "clienteId": "c02", "data": "2026-08-05", "equipamento": "expositor de laticínios", "servico": "troca do termostato", "status": "concluido", "valor": 390, "tecnico": "Caio" },
+    { "id": "OS-1034", "clienteId": "c02", "data": "2026-09-30", "equipamento": "ilha de congelados", "servico": "manutenção preventiva", "status": "concluido", "valor": 520, "tecnico": "Caio" },
+    { "id": "OS-1101", "clienteId": "c02", "data": "2026-11-03", "equipamento": "ilha de congelados", "servico": "troca do compressor", "status": "concluido", "valor": 3180, "tecnico": "Caio" },
+    { "id": "OS-1160", "clienteId": "c02", "data": "2026-12-01", "equipamento": "câmara de hortifrúti", "servico": "limpeza do condensador", "status": "concluido", "valor": 260, "tecnico": "Lia" },
+    { "id": "OS-1203", "clienteId": "c02", "data": "2026-12-20", "equipamento": "expositor de bebidas", "servico": "manutenção preventiva", "status": "agendado", "valor": 520, "tecnico": "Caio" },
+
+    { "id": "OS-1050", "clienteId": "c03", "data": "2026-10-08", "equipamento": "geladeira de vacinas", "servico": "calibração do termômetro e do alarme", "status": "concluido", "valor": 350, "tecnico": "Lia" },
+    { "id": "OS-1133", "clienteId": "c03", "data": "2026-11-14", "equipamento": "ar-condicionado da sala de procedimentos", "servico": "higienização", "status": "concluido", "valor": 280, "tecnico": "Rafael" },
+    { "id": "OS-1188", "clienteId": "c03", "data": "2026-12-12", "equipamento": "geladeira de vacinas", "servico": "troca da placa do controlador", "status": "em_andamento", "valor": 940, "tecnico": "Lia" },
+
+    { "id": "OS-1066", "clienteId": "c04", "data": "2026-10-15", "equipamento": "câmara de fermentação", "servico": "troca da resistência de umidade", "status": "concluido", "valor": 610, "tecnico": "Rafael" },
+    { "id": "OS-1175", "clienteId": "c04", "data": "2026-12-04", "equipamento": "freezer de massas", "servico": "orçamento de troca do compressor", "status": "cancelado", "valor": 0, "tecnico": "Rafael" },
+    { "id": "OS-1184", "clienteId": "c04", "data": "2026-12-09", "equipamento": "freezer de massas", "servico": "troca do compressor", "status": "concluido", "valor": 2150, "tecnico": "Rafael" },
+
+    { "id": "OS-0912", "clienteId": "c05", "data": "2026-07-02", "equipamento": "câmara fria da cozinha", "servico": "manutenção preventiva", "status": "concluido", "valor": 480, "tecnico": "Joel" },
+    { "id": "OS-1012", "clienteId": "c05", "data": "2026-09-10", "equipamento": "frigobares dos quartos (lote de 12)", "servico": "revisão", "status": "concluido", "valor": 960, "tecnico": "Caio" },
+    { "id": "OS-1120", "clienteId": "c05", "data": "2026-11-10", "equipamento": "ar-condicionado do salão de eventos", "servico": "troca do capacitor", "status": "concluido", "valor": 340, "tecnico": "Rafael" },
+    { "id": "OS-1210", "clienteId": "c05", "data": "2026-12-22", "equipamento": "câmara fria da cozinha", "servico": "manutenção preventiva", "status": "agendado", "valor": 480, "tecnico": "Joel" },
+
+    { "id": "OS-1079", "clienteId": "c06", "data": "2026-10-19", "equipamento": "câmara fria de carcaças", "servico": "troca da borracha da porta", "status": "concluido", "valor": 420, "tecnico": "Joel" },
+    { "id": "OS-1155", "clienteId": "c06", "data": "2026-11-28", "equipamento": "balcão de carnes", "servico": "recarga de gás e troca do filtro secador", "status": "concluido", "valor": 780, "tecnico": "Caio" },
+
+    { "id": "OS-1002", "clienteId": "c07", "data": "2026-09-04", "equipamento": "vitrine de sorvetes", "servico": "manutenção preventiva", "status": "concluido", "valor": 450, "tecnico": "Lia" },
+    { "id": "OS-1095", "clienteId": "c07", "data": "2026-10-28", "equipamento": "freezer horizontal do estoque", "servico": "troca do termostato", "status": "concluido", "valor": 370, "tecnico": "Lia" },
+    { "id": "OS-1169", "clienteId": "c07", "data": "2026-12-06", "equipamento": "vitrine de sorvetes", "servico": "troca do ventilador do condensador", "status": "concluido", "valor": 820, "tecnico": "Caio" },
+    { "id": "OS-1215", "clienteId": "c07", "data": "2026-12-16", "equipamento": "vitrine de sorvetes", "servico": "visita de garantia: vitrine perdendo temperatura", "status": "agendado", "valor": 0, "tecnico": "Caio" }
+  ],
+  "ocorrencias": [
+    { "id": "OC-310", "clienteId": "c01", "data": "2026-10-20", "equipamento": "câmara fria de carnes", "descricao": "câmara não passava de 6 °C à tarde", "status": "resolvida", "resolucao": "motor do ventilador do evaporador trocado (OS-1088)" },
+    { "id": "OC-355", "clienteId": "c01", "data": "2026-12-11", "equipamento": "câmara fria de carnes", "descricao": "ruído metálico no evaporador", "status": "aberta", "resolucao": null },
+
+    { "id": "OC-288", "clienteId": "c02", "data": "2026-10-29", "equipamento": "ilha de congelados", "descricao": "ilha formando gelo e desligando à noite", "status": "resolvida", "resolucao": "compressor trocado (OS-1101)" },
+    { "id": "OC-301", "clienteId": "c02", "data": "2026-11-12", "equipamento": "nota fiscal", "descricao": "nota fiscal da OS-1101 enviada para o e-mail antigo", "status": "resolvida", "resolucao": "nota reenviada para financeiro@ do mercado" },
+
+    { "id": "OC-322", "clienteId": "c03", "data": "2026-12-10", "equipamento": "geladeira de vacinas", "descricao": "alarme de temperatura disparando de madrugada", "status": "aberta", "resolucao": null },
+
+    { "id": "OC-340", "clienteId": "c04", "data": "2026-12-03", "equipamento": "freezer de massas", "descricao": "freezer não congelava; técnico chegou 2 horas atrasado", "status": "resolvida", "resolucao": "compressor trocado (OS-1184) e desconto de 10% pelo atraso" },
+
+    { "id": "OC-275", "clienteId": "c05", "data": "2026-09-08", "equipamento": "frigobares dos quartos", "descricao": "três frigobares sem gelar", "status": "resolvida", "resolucao": "revisão do lote (OS-1012)" },
+
+    { "id": "OC-330", "clienteId": "c06", "data": "2026-11-26", "equipamento": "balcão de carnes", "descricao": "balcão perdendo gás pela segunda vez no ano", "status": "resolvida", "resolucao": "recarga e filtro (OS-1155); recomendada troca da tubulação" },
+
+    { "id": "OC-312", "clienteId": "c07", "data": "2026-12-05", "equipamento": "vitrine de sorvetes", "descricao": "vitrine aquecendo no fim da tarde", "status": "resolvida", "resolucao": "ventilador do condensador trocado (OS-1169)" },
+    { "id": "OC-361", "clienteId": "c07", "data": "2026-12-13", "equipamento": "vitrine de sorvetes", "descricao": "vitrine voltou a perder temperatura", "status": "aberta", "resolucao": null }
+  ],
+  "fatosIniciais": [
+    { "clienteId": "c01", "tipo": "preferencia", "chave": "janela_visita", "valor": "só antes das 10h, porque o almoço começa às 11h", "trecho": "o técnico só pode vir antes das 10h, porque às 11h começa o almoço", "sessaoId": "historico-c01-1", "validoDesde": "2026-09-15" },
+    { "clienteId": "c01", "tipo": "contato", "chave": "responsavel_local", "valor": "Marcos recebe o técnico", "trecho": "quem recebe o técnico sou eu, o Marcos", "sessaoId": "historico-c01-1", "validoDesde": "2026-09-15" },
+    { "clienteId": "c02", "tipo": "contato", "chave": "contato_nf", "valor": "notas para financeiro@ do mercado (o e-mail antigo não vale mais)", "trecho": "mandem as notas para o financeiro@, o e-mail antigo não vale mais", "sessaoId": "historico-c02-1", "validoDesde": "2026-11-12" },
+    { "clienteId": "c03", "tipo": "preferencia", "chave": "restricao_acesso", "valor": "técnico precisa se identificar na recepção e usar jaleco descartável na sala de vacinas", "trecho": "o técnico tem que se identificar na recepção e usar jaleco descartável na sala de vacinas", "sessaoId": "historico-c03-1", "validoDesde": "2026-10-01" },
+    { "clienteId": "c04", "tipo": "relacionamento", "chave": "satisfacao", "valor": "insatisfeita com o atraso de 2 horas em dezembro", "trecho": "fiquei muito chateada com o atraso de duas horas", "sessaoId": "historico-c04-1", "validoDesde": "2026-12-03" },
+    { "clienteId": "c05", "tipo": "preferencia", "chave": "canal_preferido", "valor": "prefere confirmação de visita por WhatsApp", "trecho": "prefiro que confirmem a visita pelo WhatsApp", "sessaoId": "historico-c05-1", "validoDesde": "2026-07-01" },
+    { "clienteId": "c07", "tipo": "preferencia", "chave": "janela_visita", "valor": "visitas só de segunda a quarta, a loja lota no fim de semana", "trecho": "só de segunda a quarta, porque no fim de semana a loja lota", "sessaoId": "historico-c07-1", "validoDesde": "2026-09-01" }
+  ]
+}
