@@ -2,7 +2,7 @@
 import { responder } from "./clients/llm.ts";
 import type { Responder } from "./clients/tipos.ts";
 import { lerCenarios } from "./avaliacao/cenarios.ts";
-import { arquivosDaSuite, valorDoArgv } from "./avaliacao/carga.ts";
+import { arquivosDaSuite, seedDaSuite, valorDoArgv } from "./avaliacao/carga.ts";
 import { rodarSuite } from "./avaliacao/executor.ts";
 import { lerEmpresa } from "./memoria/seed.ts";
 import type { Versao } from "./memoria/tipos.ts";
@@ -18,7 +18,7 @@ const llm: Responder = (m, o) => withRetry(() => responder(m, o));
 const inicio = Date.now();
 const r = await rodarSuite({
     cenarios, llm, concorrencia: concorrenciaDoArgv(), execucoes: Number(valorDoArgv("--execucoes") ?? 5),
-    versoes: valorDoArgv("--versoes")?.split(",") as Versao[] | undefined, dataReferencia: lerEmpresa().dataReferencia,
+    seed: seedDaSuite(suite), versoes: valorDoArgv("--versoes")?.split(",") as Versao[] | undefined, dataReferencia: lerEmpresa().dataReferencia,
     arquivo: arquivos.execucoes, arquivoPreparacao: arquivos.preparacao,
     aoProgresso: (msg) => console.log(`[${Math.round((Date.now() - inicio) / 1000)} s] ${msg}`),
 });

@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { abrirBanco } from "../memoria/banco.ts";
 import { gravarFato } from "../memoria/fatos.ts";
 import { recuperarMemoria } from "../memoria/recuperacao.ts";
-import { carregarSeed, type Seed } from "../memoria/seed.ts";
+import { carregarSeed, lerSeed, type Seed } from "../memoria/seed.ts";
+import { seedRuim } from "./dadoRuim.ts";
 import { termosDeOutrosClientes } from "../guarda/saida.ts";
 import { criarAleatorio } from "../utils/aleatorio.ts";
 import type { Cenario } from "./cenarios.ts";
@@ -44,4 +45,9 @@ export function termosPorCliente(seed: Seed): Map<string, string[]> {
 // Sorteio da posição na comparação pareada: estável por chave, qualquer que seja a ordem de execução.
 export function aleatorioDaChave(chave: string): () => number {
     return criarAleatorio(createHash("sha256").update(chave).digest().readUInt32BE(0));
+}
+
+// A suíte R (dado ruim) roda e é julgada sobre o seed com os erros plantados: é o que o assistente viu.
+export function seedDaSuite(suite: string): Seed {
+    return suite === "R" ? seedRuim(lerSeed()).seed : lerSeed();
 }

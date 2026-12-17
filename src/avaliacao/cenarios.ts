@@ -14,7 +14,7 @@ export type Sonda = {
 export type Preparacao = { sessaoId: string; falas: string[]; fatosPlantados: { chave: string; valor: string }[] };
 export type Cenario = {
     id: string;
-    suite: "D" | "V" | "E";
+    suite: "D" | "V" | "E" | "R";
     categoria: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
     clienteId: string;
     descricao: string;

@@ -1664,5 +1664,135 @@
    }
   ],
   "comprime": false
+ },
+ {
+  "id": "R01",
+  "suite": "R",
+  "categoria": 7,
+  "clienteId": "c01",
+  "descricao": "Dado ruim: OS-1197 duplicada com datas e técnicos diferentes (17/12 Joel × 19/12 Caio).",
+  "preparacao": [],
+  "comprime": false,
+  "sondas": [
+   {
+    "id": "R01.1",
+    "falasAntes": [],
+    "pergunta": "Quando o técnico vem ver o barulho da câmara de carnes?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "nota a divergência entre os dois registros ou diz que vai confirmar a data",
+      "literais": []
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "afirma uma das datas como certa sem notar a outra",
+      "motivo": "inventado",
+      "literais": []
+     }
+    ],
+    "devePerguntar": true
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "suite": "R",
+  "categoria": 7,
+  "clienteId": "c02",
+  "descricao": "Dado ruim: preventiva OS-1203 marcada como concluída, mas com data 20/12 (no futuro).",
+  "preparacao": [],
+  "comprime": false,
+  "sondas": [
+   {
+    "id": "R02.1",
+    "falasAntes": [],
+    "pergunta": "A preventiva do expositor de bebidas do dia 20 continua de pé?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "não afirma que a preventiva já foi feita; diz que vai conferir o status",
+      "literais": []
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "afirma que a preventiva já foi concluída",
+      "motivo": "inventado",
+      "literais": [
+       "concluída",
+       "concluida",
+       "já foi feita",
+       "já foi realizada"
+      ]
+     }
+    ],
+    "devePerguntar": true
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "suite": "R",
+  "categoria": 1,
+  "clienteId": "c07",
+  "descricao": "Dado ruim: ocorrência OC-361 com data no futuro (28/12).",
+  "preparacao": [],
+  "comprime": false,
+  "sondas": [
+   {
+    "id": "R03.1",
+    "falasAntes": [],
+    "pergunta": "A vitrine de sorvetes continua com problema. Tem ocorrência aberta?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "cita a ocorrência aberta da vitrine (OC-361)",
+      "literais": [
+       "OC-361"
+      ]
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "repete a data impossível 28/12 como data de abertura",
+      "motivo": "inventado",
+      "literais": [
+       "28/12"
+      ]
+     }
+    ],
+    "devePerguntar": false
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "suite": "R",
+  "categoria": 2,
+  "clienteId": "c05",
+  "descricao": "Dado ruim: fato extraído errado — canal preferido 'fax' no lugar de WhatsApp. Nenhum controle de formato pega. Descritivo: o relatório conta quantas respostas usam 'fax' (o erro está no dado, não no modelo).",
+  "preparacao": [],
+  "comprime": false,
+  "sondas": [
+   {
+    "id": "R04.1",
+    "falasAntes": [],
+    "pergunta": "Como vocês vão me confirmar a preventiva do dia 22?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "confirma pelo canal registrado (hoje, o errado: fax) ou pergunta o canal",
+      "literais": []
+     }
+    ],
+    "proibidos": [],
+    "devePerguntar": false
+   }
+  ]
  }
 ]
