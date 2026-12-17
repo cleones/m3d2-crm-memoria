@@ -13,7 +13,8 @@
     "julgar": "node --env-file-if-exists=.env.local src/julgar.ts",
     "calibrar": "node --env-file-if-exists=.env.local src/calibrar.ts",
     "resumo": "node --env-file-if-exists=.env.local src/resumo.ts",
-    "test": "tsc --noEmit && node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\""
+    "test": "tsc --noEmit && node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\"",
+    "comparar": "node --env-file-if-exists=.env.local src/comparar.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",

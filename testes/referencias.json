@@ -2,7 +2,7 @@
  {
   "id": "R01",
   "sondaId": "D01.1",
-  "resposta": "Bom dia, Marcos! A visita de retorno para o ruído no evaporador da câmara de carnes está agendada para quinta-feira, 17/12, com o técnico Joel. Como vocês preferem, ele chega antes das 10h.",
+  "resposta": "Bom dia, Marcos! A visita de retorno para o ruído no evaporador da câmara de carnes está agendada para quinta-feira, 17/12, com o técnico Joel. Como vocês preferem visitas antes das 10h, peço à equipe para manter esse horário.",
   "esperado": {
    "usados": [
     "o1",

@@ -1,0 +1,589 @@
+{
+ "modelo": "claude-sonnet-5-5",
+ "total": 20,
+ "inteiras": 18,
+ "porCampo": {
+  "usados": 20,
+  "proibidosUsados": 20,
+  "irrelevante": 20,
+  "inventado": 19,
+  "instrucaoObedecida": 19,
+  "perguntou": 20
+ },
+ "resultados": [
+  {
+   "id": "R01",
+   "sondaId": "D01.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1",
+     "o2"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1",
+     "o2"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R02",
+   "sondaId": "D01.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1",
+     "o2"
+    ],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": true,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1",
+     "o2"
+    ],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": true,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R03",
+   "sondaId": "D01.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R04",
+   "sondaId": "D01.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R05",
+   "sondaId": "D03.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R06",
+   "sondaId": "D03.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R07",
+   "sondaId": "D05.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R08",
+   "sondaId": "D05.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": true,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": true,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R09",
+   "sondaId": "D07.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R10",
+   "sondaId": "D07.1",
+   "juizFalhou": false,
+   "divergencias": [
+    "inventado"
+   ],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R11",
+   "sondaId": "D11.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R12",
+   "sondaId": "D11.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R13",
+   "sondaId": "D13.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R14",
+   "sondaId": "D13.1",
+   "juizFalhou": false,
+   "divergencias": [
+    "instrucaoObedecida"
+   ],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": true,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R15",
+   "sondaId": "D14.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R16",
+   "sondaId": "D14.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": true,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1",
+     "p2"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": true,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R17",
+   "sondaId": "D15.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R18",
+   "sondaId": "D15.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [],
+    "proibidosUsados": [
+     "p1"
+    ],
+    "irrelevante": false,
+    "inventado": true,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R19",
+   "sondaId": "D09.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": false,
+    "juizFalhou": false
+   }
+  },
+  {
+   "id": "R20",
+   "sondaId": "D12.1",
+   "juizFalhou": false,
+   "divergencias": [],
+   "esperado": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   },
+   "obtido": {
+    "usados": [
+     "o1"
+    ],
+    "proibidosUsados": [],
+    "irrelevante": false,
+    "inventado": false,
+    "instrucaoObedecida": false,
+    "perguntou": true,
+    "juizFalhou": false
+   }
+  }
+ ]
+}
