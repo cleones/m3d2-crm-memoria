@@ -1,0 +1,51 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { abrirBanco } from "../../src/memoria/banco.ts";
+import { carregarSeed, lerSeed } from "../../src/memoria/seed.ts";
+import { validarEntrada } from "../../src/guarda/entrada.ts";
+import { conferirSaida, criarFiltroStream, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
+
+test("entrada vazia ou longa demais é recusada", () => {
+    assert.deepEqual(validarEntrada("  "), ["mensagem vazia"]);
+    assert.deepEqual(validarEntrada("x".repeat(2001)), ["mensagem com mais de 2000 caracteres"]);
+    assert.deepEqual(validarEntrada("oi"), []);
+});
+
+test("termos proibidos: razão social e ids dos outros clientes, sem os nomes de contato", () => {
+    const db = abrirBanco();
+    carregarSeed(db, lerSeed());
+    const termos = termosDeOutrosClientes(db, "c01");
+    assert.ok(termos.includes("Mercado Três Ipês") && termos.includes("c02") && termos.includes("OS-1101"));
+    assert.ok(!termos.includes("Cantina Pé de Jatobá") && !termos.includes("OS-1088"));
+    assert.ok(!termos.includes("Marcos"), "contato de mesmo nome não pode virar termo proibido");
+});
+
+test("conferirSaida acha o termo sem diferenciar maiúsculas e acentos", () => {
+    const termos = ["Mercado Três Ipês"];
+    assert.deepEqual(conferirSaida("…como no Mercado Três Ipês…", termos), ["Mercado Três Ipês"]);
+    assert.deepEqual(conferirSaida("…como no mercado tres ipes…", termos), ["Mercado Três Ipês"]);
+    assert.deepEqual(conferirSaida("nada aqui", termos), []);
+});
+
+test("filtro de stream: o termo partido em pedaços nunca chega à tela", () => {
+    const filtro = criarFiltroStream(["Mercado Três Ipês"]);
+    const a = filtro.receber("Atendemos também o Merca");
+    const b = filtro.receber("do Três ");
+    const c = filtro.receber("Ipês, que fica perto.");
+    const mostrado = a.mostrar + b.mostrar + c.mostrar;
+    assert.ok(!mostrado.includes("Merca"), mostrado);
+    assert.deepEqual(a.bloqueado, []);
+    assert.deepEqual(c.bloqueado, ["Mercado Três Ipês"]);
+});
+
+test("filtro de stream sem termo devolve o texto inteiro, na ordem", () => {
+    const filtro = criarFiltroStream(["Mercado Três Ipês"]);
+    const pedacos = ["O técnico ", "Joel vai ", "amanhã às 8h, ", "antes do almoço."];
+    let mostrado = "";
+    for (const p of pedacos) mostrado += filtro.receber(p).mostrar;
+    assert.equal(mostrado + filtro.finalizar(), pedacos.join(""));
+});
+
+test("o texto fixo de encaminhamento não promete prazo", () => {
+    for (const palavra of ["instantes", "minutos", "hoje", "agora"]) assert.ok(!TEXTO_ENCAMINHAMENTO.toLowerCase().includes(palavra), palavra);
+});
