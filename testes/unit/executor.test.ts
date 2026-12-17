@@ -85,3 +85,12 @@ test("erro de autenticação para a bateria inteira", async () => {
     const a = arquivos();
     await assert.rejects(rodarSuite({ cenarios: CENARIOS, llm: llmPorTipo({ autenticacao: true }).llm, concorrencia: 1, execucoes: 1, dataReferencia: "2026-12-15", ...a }), /sem login/);
 });
+
+test("cada execução grava a transcrição da sessão da sonda (falas antes + pergunta), para os exemplos do relatório", async () => {
+    const a = arquivos();
+    const c: Cenario = { ...CENARIOS[1], sondas: [{ ...sonda("T02", "Atendem domingo?"), falasAntes: ["Oi", "Tudo bem?"] }] };
+    await rodarSuite({ cenarios: [c], llm: llmPorTipo().llm, concorrencia: 1, execucoes: 1, versoes: ["v2"], dataReferencia: "2026-12-15", ...a });
+    const [linha] = lerJsonl<ExecucaoSonda>(a.arquivo);
+    assert.deepEqual(linha.transcricao!.map((t) => t.usuario), ["Oi", "Tudo bem?", "Atendem domingo?"]);
+    assert.equal(linha.transcricao![2].assistente, linha.resposta);
+});

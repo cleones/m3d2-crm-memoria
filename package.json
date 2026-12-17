@@ -16,7 +16,8 @@
     "test": "tsc --noEmit && node --test --test-concurrency=2 \"testes/unit/**/*.test.ts\"",
     "comparar": "node --env-file-if-exists=.env.local src/comparar.ts",
     "guarda": "node src/guardaInjetada.ts",
-    "impacto": "node src/impacto.ts"
+    "impacto": "node src/impacto.ts",
+    "exemplos": "node src/exemplos.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",

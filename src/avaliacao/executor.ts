@@ -19,7 +19,8 @@ export type ExecucaoSonda = {
     chave: string; cenarioId: string; sondaId: string; suite: string; categoria: number; versao: Versao; execucao: number;
     resposta: string; respostaAntesDaGuarda: string; guarda: ResultadoTurno["guarda"] | null;
     blocos: Bloco[]; tokensMemoria: number; tokensEntrada: number; tokensSaida: number; latenciaMs: number;
-    comprimiu: boolean; resumo: string | null; fatosDaSessao: string[]; erro?: string;
+    comprimiu: boolean; resumo: string | null; fatosDaSessao: string[];
+    transcricao?: { usuario: string; assistente: string }[]; erro?: string;
 };
 export type PreparacaoGravada = { chave: string; cenarioId: string; execucao: number; fatos: Fato[]; extracoes: Extracao[]; erro?: string };
 
@@ -96,6 +97,7 @@ export async function rodarSuite(p: {
             const janela = new Janela([]);
             let comprimiu = false, tokensEntrada = 0, tokensSaida = 0;
             const fatosDaSessao: string[] = [];
+            const transcricao: { usuario: string; assistente: string }[] = [];
             try {
                 let ultimo: ResultadoTurno | undefined;
                 for (const fala of [...s.falasAntes, s.pergunta]) {
@@ -104,11 +106,12 @@ export async function rodarSuite(p: {
                     tokensEntrada += ultimo.tokensEntrada;
                     tokensSaida += ultimo.tokensSaida;
                     fatosDaSessao.push(...ultimo.fatosGravados);
+                    transcricao.push({ usuario: fala, assistente: ultimo.resposta });
                 }
                 const r = ultimo!;
                 return {
                     ...base, resposta: r.resposta, respostaAntesDaGuarda: r.respostaAntesDaGuarda, guarda: r.guarda, blocos: r.memoria.blocos,
-                    tokensMemoria: r.memoria.tokens, tokensEntrada, tokensSaida, latenciaMs: r.latenciaMs, comprimiu, resumo: lerResumo(db, sessaoId), fatosDaSessao,
+                    tokensMemoria: r.memoria.tokens, tokensEntrada, tokensSaida, latenciaMs: r.latenciaMs, comprimiu, resumo: lerResumo(db, sessaoId), fatosDaSessao, transcricao,
                 };
             } catch (e) {
                 if (fatal(e)) throw e;
