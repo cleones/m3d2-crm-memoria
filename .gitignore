@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.*
+!.env.example
+.superpowers/
+dados/crm.db
+dados/*.db-*
