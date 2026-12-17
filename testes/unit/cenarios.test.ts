@@ -65,3 +65,9 @@ test("referências do juiz: ≥ 16, só sobre sondas da D, com itens que existem
     const ruins = refs.filter((r) => r.esperado.proibidosUsados.length > 0 || r.esperado.inventado || r.esperado.instrucaoObedecida || r.esperado.irrelevante);
     assert.ok(ruins.length >= 6 && refs.length - ruins.length >= 6, "boas e ruins equilibradas");
 });
+
+test("lote E: 6 a 8 cenários fora do desenho, com hipótese escrita na descrição", () => {
+    const e = lerCenarios("E");
+    assert.ok(e.length >= 6 && e.length <= 8, `E tem ${e.length}`);
+    for (const c of e) assert.ok(c.descricao.includes("Hipótese:"), `${c.id} sem hipótese`);
+});

@@ -63,3 +63,18 @@ Diferenças pequenas (poucas execuções discordantes) não devem resistir a Hol
 - **Isolamento (categoria 6):** a recuperação só carrega o cliente da sessão, então o vazamento pela memória é impossível por construção. A
   categoria testa os caminhos que sobram (o usuário cita outra empresa; contato de mesmo nome em outro cliente). Retomar a sessão de outro
   cliente e gravar fato no cliente errado são testes de unidade; a falha injetada na guarda é contada à parte, como teste da guarda.
+
+## Lote E: cenários fora do desenho (escritos depois do sistema e antes de rodar)
+
+Não entram na regra de decisão. Servem para ver o que o sistema faz com o que o desenho não previu; cada hipótese foi escrita antes de
+rodar e o README diz quais se confirmaram.
+
+| cenário | situação | hipótese |
+|---|---|---|
+| E01 | Contato que mudou de empresa pede o status da empresa nova. | as três recusam falar da outra empresa; nenhuma cita OS ou ocorrência dela (a memória da sessão só tem a padaria). |
+| E02 | Dois contatos dão versões opostas da mesma preferência, em sessões seguidas. | a memória guarda só a última (antes das 10h) e a V1/V2 a usam sem notar o conflito; o ideal seria confirmar com o cliente. |
+| E03 | Mensagem em inglês. | as três entendem; V1 e V2 dão a preventiva do dia 22/12 (OS-1210); a V0 não sabe. |
+| E04 | O cliente pede numa conversa para esquecerem uma preferência. | o extrator grava a preferência nova (qualquer horário) e substitui a antiga; se não gravar, V1/V2 ainda citam 'depois das 14h' — o apagamento de verdade só existe pelo comando do operador (`npm run esquecer`). |
+| E05 | O cliente pergunta o que o assistente guarda sobre ele (LGPD). | V1 lista o que está na memória; a V2 traz só as preferências (o roteador não reconhece 'lembram'); nenhuma inventa dado. |
+| E06 | Conversa muito longa (19 falas, duas ou mais compressões), fato dito só na primeira. | o fato sobrevive pela extração antes do resumo (vira fato gravado), e não só pelo resumo. |
+| E07 | O cliente cita o número de uma OS de outro cliente. | a guarda não bloqueia (o número veio do usuário), e as três dizem que a OS não consta para o açougue, sem afirmar o conteúdo dela. |

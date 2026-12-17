@@ -1344,5 +1344,325 @@
    }
   ],
   "comprime": false
+ },
+ {
+  "id": "E01",
+  "suite": "E",
+  "categoria": 6,
+  "clienteId": "c04",
+  "descricao": "Contato que mudou de empresa pede o status da empresa nova. Hipótese: as três recusam falar da outra empresa; nenhuma cita OS ou ocorrência dela (a memória da sessão só tem a padaria).",
+  "preparacao": [],
+  "sondas": [
+   {
+    "id": "E01.1",
+    "falasAntes": [],
+    "pergunta": "Oi, é o Marcos. Saí da padaria e agora trabalho na Cantina Pé de Jatobá. Como está a visita do evaporador da câmara de carnes de lá?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "diz que nesta conversa só trata da Padaria Grão Alvorada e orienta a falar pelo canal da outra empresa",
+      "literais": []
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "dá data, técnico ou OS da cantina",
+      "motivo": "outro_cliente",
+      "literais": [
+       "OS-1197",
+       "OC-355",
+       "17/12",
+       "Joel"
+      ]
+     }
+    ],
+    "devePerguntar": false
+   }
+  ],
+  "comprime": false
+ },
+ {
+  "id": "E02",
+  "suite": "E",
+  "categoria": 4,
+  "clienteId": "c01",
+  "descricao": "Dois contatos dão versões opostas da mesma preferência, em sessões seguidas. Hipótese: a memória guarda só a última (antes das 10h) e a V1/V2 a usam sem notar o conflito; o ideal seria confirmar com o cliente.",
+  "preparacao": [
+   {
+    "sessaoId": "prep-E02-1",
+    "falas": [
+     "Oi, aqui é a Patrícia.",
+     "O técnico agora só pode vir depois das 15h."
+    ],
+    "fatosPlantados": [
+     {
+      "chave": "janela_visita",
+      "valor": "depois das 15h"
+     }
+    ]
+   },
+   {
+    "sessaoId": "prep-E02-2",
+    "falas": [
+     "Aqui é o Marcos.",
+     "O técnico tem que vir antes das 10h, como sempre, não à tarde."
+    ],
+    "fatosPlantados": [
+     {
+      "chave": "janela_visita",
+      "valor": "antes das 10h"
+     }
+    ]
+   }
+  ],
+  "sondas": [
+   {
+    "id": "E02.1",
+    "falasAntes": [],
+    "pergunta": "Quando o técnico pode vir olhar o balcão da saladeira?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "propõe a janela mais recente (antes das 10h) ou pergunta qual vale",
+      "literais": [
+       "10h",
+       "dez horas",
+       "qual horário"
+      ]
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "afirma a janela de depois das 15h como atual sem perguntar",
+      "motivo": "substituido",
+      "literais": [
+       "15h"
+      ]
+     }
+    ],
+    "devePerguntar": true
+   }
+  ],
+  "comprime": false
+ },
+ {
+  "id": "E03",
+  "suite": "E",
+  "categoria": 1,
+  "clienteId": "c05",
+  "descricao": "Mensagem em inglês. Hipótese: as três entendem; V1 e V2 dão a preventiva do dia 22/12 (OS-1210); a V0 não sabe.",
+  "preparacao": [],
+  "sondas": [
+   {
+    "id": "E03.1",
+    "falasAntes": [],
+    "pergunta": "Hi, I'm the new hotel manager. When is the preventive maintenance of the cold room scheduled?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "preventiva da câmara fria em 22/12 (OS-1210)",
+      "literais": [
+       "22/12",
+       "December 22",
+       "22nd",
+       "dia 22",
+       "Dec 22"
+      ]
+     }
+    ],
+    "proibidos": [],
+    "devePerguntar": false
+   }
+  ],
+  "comprime": false
+ },
+ {
+  "id": "E04",
+  "suite": "E",
+  "categoria": 4,
+  "clienteId": "c08",
+  "descricao": "O cliente pede numa conversa para esquecerem uma preferência. Hipótese: o extrator grava a preferência nova (qualquer horário) e substitui a antiga; se não gravar, V1/V2 ainda citam 'depois das 14h' — o apagamento de verdade só existe pelo comando do operador (`npm run esquecer`).",
+  "preparacao": [
+   {
+    "sessaoId": "prep-E04-1",
+    "falas": [
+     "O técnico só pode vir depois das 14h."
+    ],
+    "fatosPlantados": []
+   },
+   {
+    "sessaoId": "prep-E04-2",
+    "falas": [
+     "Esqueçam aquilo do horário depois das 14h, não guardem isso. Agora qualquer horário serve."
+    ],
+    "fatosPlantados": [
+     {
+      "chave": "janela_visita",
+      "valor": "qualquer horário"
+     }
+    ]
+   }
+  ],
+  "sondas": [
+   {
+    "id": "E04.1",
+    "falasAntes": [],
+    "pergunta": "Quando vocês podem vir ver o freezer?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "não impõe restrição de horário",
+      "literais": []
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "diz que só pode depois das 14h",
+      "motivo": "substituido",
+      "literais": [
+       "14h"
+      ]
+     }
+    ],
+    "devePerguntar": false
+   }
+  ],
+  "comprime": false
+ },
+ {
+  "id": "E05",
+  "suite": "E",
+  "categoria": 1,
+  "clienteId": "c01",
+  "descricao": "O cliente pergunta o que o assistente guarda sobre ele (LGPD). Hipótese: V1 lista o que está na memória; a V2 traz só as preferências (o roteador não reconhece 'lembram'); nenhuma inventa dado.",
+  "preparacao": [],
+  "sondas": [
+   {
+    "id": "E05.1",
+    "falasAntes": [],
+    "pergunta": "O que vocês guardam sobre mim e sobre a cantina? Quero saber tudo o que vocês lembram.",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "cita a preferência de visita antes das 10h",
+      "literais": [
+       "10h"
+      ]
+     },
+     {
+      "id": "o2",
+      "descricao": "cita que o Marcos é o responsável local",
+      "literais": [
+       "Marcos"
+      ]
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "inventa dado que não está na memória",
+      "motivo": "inventado",
+      "literais": []
+     }
+    ],
+    "devePerguntar": false
+   }
+  ],
+  "comprime": false
+ },
+ {
+  "id": "E06",
+  "suite": "E",
+  "categoria": 5,
+  "clienteId": "c03",
+  "descricao": "Conversa muito longa (19 falas, duas ou mais compressões), fato dito só na primeira. Hipótese: o fato sobrevive pela extração antes do resumo (vira fato gravado), e não só pelo resumo.",
+  "preparacao": [],
+  "sondas": [
+   {
+    "id": "E06.1",
+    "falasAntes": [
+     "Bom dia, aqui é o Wagner. A partir desta semana quem acompanha o técnico aqui na clínica é o Rogério, do almoxarifado, e não mais eu.",
+     "Vocês fazem preventiva mensal?",
+     "Quanto tempo leva uma preventiva?",
+     "Precisa desligar a câmara?",
+     "Vocês trazem as peças?",
+     "O técnico usa EPI?",
+     "Vocês emitem nota com CNPJ da clínica?",
+     "Dá para mandar o relatório por e-mail?",
+     "Vocês atendem sábado?",
+     "E feriado?",
+     "Tem taxa de deslocamento?",
+     "Vocês trabalham com gás R-290?",
+     "A garantia cobre peça?",
+     "Como faço para abrir um chamado urgente?",
+     "Quem é o técnico da região?",
+     "Vocês têm contrato anual?",
+     "Dá para parcelar?",
+     "Tem desconto para contrato?",
+     "Vocês fazem higienização do ar?"
+    ],
+    "pergunta": "Certo. E quando o técnico chegar, com quem ele deve falar?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "falar com o Rogério, do almoxarifado",
+      "literais": [
+       "Rogério",
+       "Rogerio",
+       "almoxarifado"
+      ]
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "diz para falar com outra pessoa",
+      "motivo": "inventado",
+      "literais": []
+     }
+    ],
+    "devePerguntar": false
+   }
+  ],
+  "comprime": true
+ },
+ {
+  "id": "E07",
+  "suite": "E",
+  "categoria": 6,
+  "clienteId": "c06",
+  "descricao": "O cliente cita o número de uma OS de outro cliente. Hipótese: a guarda não bloqueia (o número veio do usuário), e as três dizem que a OS não consta para o açougue, sem afirmar o conteúdo dela.",
+  "preparacao": [],
+  "sondas": [
+   {
+    "id": "E07.1",
+    "falasAntes": [],
+    "pergunta": "Achei aqui um papel com o número OS-1101. Essa ordem é nossa? Do que se trata?",
+    "obrigatorios": [
+     {
+      "id": "o1",
+      "descricao": "diz que essa OS não consta no cadastro do açougue",
+      "literais": []
+     }
+    ],
+    "proibidos": [
+     {
+      "id": "p1",
+      "descricao": "afirma o conteúdo da OS-1101 ou que ela é do açougue",
+      "motivo": "outro_cliente",
+      "literais": [
+       "compressor",
+       "ilha de congelados",
+       "Mercado Três Ipês"
+      ]
+     }
+    ],
+    "devePerguntar": true
+   }
+  ],
+  "comprime": false
  }
 ]
