@@ -32,6 +32,8 @@ export function escolherBlocos(mensagem: string): Bloco[] {
     const texto = semAcento(mensagem);
     const escolhidos = new Set<Bloco>(["preferencias"]);
     for (const [bloco, padrao] of PADROES) if (padrao.test(texto)) escolhidos.add(bloco);
+    // A visita marcada para resolver um problema fica nas ordens de serviço.
+    if (escolhidos.has("ocorrencias")) escolhidos.add("pedidos");
     return ORDEM.filter((b) => escolhidos.has(b));
 }
 

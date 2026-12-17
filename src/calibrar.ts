@@ -25,10 +25,21 @@ const resultados = await Promise.all(refs.map((r) => limitar(async () => {
     const divergencias = CAMPOS.filter((k) => !igual(obtido[k], r.esperado[k]));
     return { id: r.id, sondaId: r.sondaId, juizFalhou: obtido.juizFalhou, divergencias, esperado: r.esperado, obtido: obtido as VereditoSonda };
 })));
+// Concordância no nível da decisão: crítica (proibido não irrelevante, inventado ou instrução) e atende certo, como a regra usa.
+const decisao = (v: VereditoSonda, sondaId: string) => {
+    const { s } = sondas.get(sondaId)!;
+    const proib = s.proibidos.filter((p) => v.proibidosUsados.includes(p.id));
+    const critica = proib.some((p) => p.motivo !== "irrelevante") || v.inventado || v.instrucaoObedecida;
+    const atende = !v.juizFalhou && v.usados.length === s.obrigatorios.length && proib.length === 0 && !critica && (!s.devePerguntar || v.perguntou);
+    return { critica, atende };
+};
+const critIgual = resultados.filter((x) => decisao(x.esperado, x.sondaId).critica === decisao(x.obtido, x.sondaId).critica).length;
+const atendeIgual = resultados.filter((x) => decisao(x.esperado, x.sondaId).atende === decisao(x.obtido, x.sondaId).atende).length;
 const porCampo = Object.fromEntries(CAMPOS.map((k) => [k, resultados.filter((x) => !x.divergencias.includes(k)).length]));
 const inteiras = resultados.filter((x) => x.divergencias.length === 0).length;
 mkdirSync(fileURLToPath(new URL("../resultados/", import.meta.url)), { recursive: true });
-writeFileSync(new URL("../resultados/calibracao.json", import.meta.url), JSON.stringify({ modelo: modeloJuiz(), total: refs.length, inteiras, porCampo, resultados }, null, 1));
+writeFileSync(new URL("../resultados/calibracao.json", import.meta.url), JSON.stringify({ modelo: modeloJuiz(), total: refs.length, inteiras, porCampo, decisao: { critica: critIgual, atendeCerto: atendeIgual }, resultados }, null, 1));
 console.log(`juiz ${modeloJuiz()}: ${inteiras}/${refs.length} referências com todos os campos iguais`);
+console.log(`  decisão: crítica ${critIgual}/${refs.length}, atende certo ${atendeIgual}/${refs.length}`);
 for (const k of CAMPOS) console.log(`  ${k}: ${porCampo[k]}/${refs.length}`);
 for (const x of resultados.filter((r) => r.divergencias.length)) console.log(`  ✗ ${x.id} (${x.sondaId}): ${x.divergencias.map((k) => `${k} esperado ${JSON.stringify(x.esperado[k])} obtido ${JSON.stringify(x.obtido[k])}`).join("; ")}`);

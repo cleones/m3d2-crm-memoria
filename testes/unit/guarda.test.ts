@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { abrirBanco } from "../../src/memoria/banco.ts";
 import { carregarSeed, lerSeed } from "../../src/memoria/seed.ts";
 import { validarEntrada } from "../../src/guarda/entrada.ts";
-import { conferirSaida, criarFiltroStream, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
+import { conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
 
 test("entrada vazia ou longa demais é recusada", () => {
     assert.deepEqual(validarEntrada("  "), ["mensagem vazia"]);
@@ -48,4 +48,10 @@ test("filtro de stream sem termo devolve o texto inteiro, na ordem", () => {
 
 test("o texto fixo de encaminhamento não promete prazo", () => {
     for (const palavra of ["instantes", "minutos", "hoje", "agora"]) assert.ok(!TEXTO_ENCAMINHAMENTO.toLowerCase().includes(palavra), palavra);
+});
+
+test("termo que o próprio usuário escreveu não é vazamento; os outros continuam proibidos", () => {
+    const termos = ["Mercado Três Ipês", "OS-1101", "c02"];
+    assert.deepEqual(semOsCitadosPeloUsuario(termos, ["O mercado tres ipes é cliente de vocês?"]), ["OS-1101", "c02"]);
+    assert.deepEqual(semOsCitadosPeloUsuario(termos, ["Oi"]), termos);
 });

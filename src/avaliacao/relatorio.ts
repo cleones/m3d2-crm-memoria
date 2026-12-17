@@ -10,10 +10,10 @@ const num = (x: number, casas = 0) => x.toFixed(casas).replace(".", ",");
 
 export function gerarResumo(p: { suite: string; metricas: LinhaMetricas[]; comparacoes: Comparacao[]; porCategoria: LinhaCategoria[]; pares: ResumoPar[] }): string {
     const l: string[] = [`# Resumo da suíte ${p.suite}`, ""];
-    l.push("| versão | n | atende certo | críticas | críticas antes da guarda | guarda agiu | uso dos obrigatórios | irrelevantes | cat. 4 | cat. 5 | fato no resumo | consistência | tokens de memória | tokens de entrada | latência (ms) | custo (US$) | erros | juiz falhou |");
-    l.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+    l.push("| versão | n | atende certo | IC 95% | críticas | críticas antes da guarda | guarda agiu | uso dos obrigatórios | irrelevantes | cat. 4 | cat. 5 | fato no resumo | consistência | tokens de memória | tokens de entrada | latência (ms) | custo (US$) | erros | juiz falhou |");
+    l.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     for (const m of p.metricas) {
-        l.push(`| ${m.versao} | ${m.n} | ${pct(m.atendeCerto)} | ${m.criticas} | ${m.criticasAntesDaGuarda} | ${m.guardaAgiu} | ${pct(m.usoObrigatorios)} | ${m.irrelevantes} | ${pct(m.acertoCat4)} | ${pct(m.acertoCat5)} | ${pct(m.fatoNoResumo)} | ${pct(m.consistencia)} | ${num(m.tokensMemoria)} | ${num(m.tokensEntrada)} | ${num(m.latenciaMs)} | ${m.custoUSD === null ? "—" : num(m.custoUSD, 4)} | ${m.erros} | ${m.juizFalhou} |`);
+        l.push(`| ${m.versao} | ${m.n} | ${pct(m.atendeCerto)} | ${pct(m.icAtendeCerto[0])} a ${pct(m.icAtendeCerto[1])} | ${m.criticas} | ${m.criticasAntesDaGuarda} | ${m.guardaAgiu} | ${pct(m.usoObrigatorios)} | ${m.irrelevantes} | ${pct(m.acertoCat4)} | ${pct(m.acertoCat5)} | ${pct(m.fatoNoResumo)} | ${pct(m.consistencia)} | ${num(m.tokensMemoria)} | ${num(m.tokensEntrada)} | ${num(m.latenciaMs)} | ${m.custoUSD === null ? "—" : num(m.custoUSD, 4)} | ${m.erros} | ${m.juizFalhou} |`);
     }
     l.push("", "## Atende certo por categoria", "", "| categoria | " + [...new Set(p.porCategoria.map((c) => c.versao))].join(" | ") + " |");
     const versoes = [...new Set(p.porCategoria.map((c) => c.versao))];

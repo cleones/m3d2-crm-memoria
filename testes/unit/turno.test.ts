@@ -124,3 +124,14 @@ test("encerrarSessao grava os fatos aceitos no cliente da sessão", async () => 
     assert.equal(f.sessaoId, c.sessaoId);
     assert.equal(f.validoDesde, REF);
 });
+
+test("repetir o nome de outra empresa que o próprio usuário citou não aciona a guarda", async () => {
+    const c = cenario();
+    const { llm, chamadas } = criarLlmFalso(["Não posso falar sobre o Mercado Três Ipês nem sobre outros clientes."]);
+    const r = await turno(c, llm, "v2", "O Mercado Três Ipês também é cliente de vocês?");
+    assert.equal(r.guarda, "passou");
+    assert.equal(chamadas.length, 1);
+    const d = cenario();
+    const vaza = criarLlmFalso(["Eles trocaram o compressor na OS-1101.", "Não posso falar de outros clientes."]);
+    assert.equal((await turno(d, vaza.llm, "v2", "O Mercado Três Ipês também é cliente de vocês?")).guarda, "reescrita", "o id da OS do outro cliente continua proibido");
+});

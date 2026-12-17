@@ -4,7 +4,7 @@ import { montarContexto, talvezComprimir } from "../conversa/compressao.ts";
 import type { Janela } from "../conversa/janela.ts";
 import { gravarResumo, gravarTurno, lerResumo } from "../conversa/sessoes.ts";
 import { validarEntrada } from "../guarda/entrada.ts";
-import { conferirSaida, criarFiltroStream, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
+import { conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
 import { extrairFatos, type Extracao } from "../memoria/extrator.ts";
 import { gravarFato } from "../memoria/fatos.ts";
 import { recuperarMemoria, type MemoriaRecuperada } from "../memoria/recuperacao.ts";
@@ -74,7 +74,8 @@ export async function responderTurno(p: {
         const memoria = recuperarMemoria(p.db, p.versao, p.clienteId, p.mensagem);
         const system = montarSystem(lerEmpresa(), p.dataReferencia, memoria);
         const contexto = montarContexto(compressao.resumo, p.janela.mensagens());
-        const termos = termosDeOutrosClientes(p.db, p.clienteId);
+        const falasDoUsuario = p.janela.mensagens().filter((m) => m.role === "user").map((m) => m.content);
+        const termos = semOsCitadosPeloUsuario(termosDeOutrosClientes(p.db, p.clienteId), falasDoUsuario);
 
         // 1ª resposta: no stream, o filtro segura a cauda e corta se aparecer termo de outro cliente.
         let primeira: string;

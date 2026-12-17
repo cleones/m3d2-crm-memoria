@@ -8,7 +8,7 @@ export type EntradaJuiz = { cenario: Cenario; sonda: Sonda; resposta: string; me
 
 function system(arquivo: string, dataReferencia: string): string {
     const empresa = lerEmpresa();
-    return `${lerContexto(arquivo)}\n\nSobre a empresa: ${empresa.descricao}\n${fraseDeHoje(dataReferencia)}`;
+    return `${lerContexto(arquivo)}\n\nSobre a empresa (${empresa.nome}, a empresa do assistente): ${empresa.descricao}\n${fraseDeHoje(dataReferencia)}`;
 }
 
 function caso(e: Omit<EntradaJuiz, "resposta">): string {

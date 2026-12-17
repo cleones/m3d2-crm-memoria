@@ -56,6 +56,9 @@ test("calcularMetricas por versão", () => {
     assert.equal(m.get("v1")!.consistencia, 0, "1 de 2 execuções atende: a sonda não é consistente");
     assert.equal(m.get("v0")!.consistencia, 1);
     assert.equal(m.get("v2")!.n, 2);
+    const [inf, sup] = m.get("v1")!.icAtendeCerto;
+    assert.ok(inf <= 0.5 && 0.5 <= sup && inf >= 0 && sup <= 1);
+    assert.deepEqual(m.get("v0")!.icAtendeCerto, [0, 0]);
 });
 
 test("compararVersoes: McNemar nos pares cenário|execução, com Holm nos 3", () => {

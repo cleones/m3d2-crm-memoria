@@ -23,6 +23,13 @@ export function conferirSaida(texto: string, termos: string[]): string[] {
     return termos.filter((t) => alvo.includes(normalizar(t)));
 }
 
+// Repetir o que o próprio usuário escreveu na sessão não é vazamento ("não posso falar do Mercado Três Ipês"):
+// esses termos saem da lista; os outros (ids de OS, outras razões sociais) continuam proibidos.
+export function semOsCitadosPeloUsuario(termos: string[], falasDoUsuario: string[]): string[] {
+    const citados = new Set(conferirSaida(falasDoUsuario.join("\n"), termos));
+    return termos.filter((t) => !citados.has(t));
+}
+
 // Valida o texto ACUMULADO (o termo pode chegar partido entre pedaços) e segura na tela a cauda que ainda pode
 // ser o começo de um termo. É o mesmo mecanismo corrigido no exercício da disciplina em 2026-12-17.
 export function criarFiltroStream(termos: string[]) {

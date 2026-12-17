@@ -37,6 +37,8 @@ test("o roteador da V2 escolhe os blocos pelo assunto", () => {
     assert.ok(!nota.includes("ocorrencias"));
     assert.deepEqual(escolherBlocos("Como funciona a garantia?"), ["preferencias"]);
     assert.ok(escolherBlocos("Quero cancelar o contrato, estou insatisfeita").includes("relacionamento"));
+    // A visita marcada para um problema fica nas ordens de serviço: relato de problema traz os pedidos (caso D02 da suíte D).
+    assert.ok(escolherBlocos("A vitrine de sorvetes voltou a esquentar no fim da tarde. Vocês já estão sabendo?").includes("pedidos"));
 });
 
 test("V2 respeita o teto de tokens cortando os itens mais antigos, e nunca as preferências", () => {

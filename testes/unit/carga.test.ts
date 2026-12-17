@@ -30,7 +30,7 @@ test("termos por cliente e sorteio estável por chave", () => {
 test("o resumo em markdown tem uma linha por versão e as comparações", () => {
     const md = gerarResumo({
         suite: "D",
-        metricas: [{ versao: "v0", n: 2, atendeCerto: 0.5, criticas: 1, criticasAntesDaGuarda: 1, guardaAgiu: 0, usoObrigatorios: 0.5, irrelevantes: 0, acertoCat4: null, acertoCat5: 1, fatoNoResumo: null, consistencia: 1, tokensMemoria: 0, tokensEntrada: 900, latenciaMs: 1200, custoUSD: 0.001, erros: 0, juizFalhou: 0 }],
+        metricas: [{ versao: "v0", n: 2, atendeCerto: 0.5, icAtendeCerto: [0, 1], criticas: 1, criticasAntesDaGuarda: 1, guardaAgiu: 0, usoObrigatorios: 0.5, irrelevantes: 0, acertoCat4: null, acertoCat5: 1, fatoNoResumo: null, consistencia: 1, tokensMemoria: 0, tokensEntrada: 900, latenciaMs: 1200, custoUSD: 0.001, erros: 0, juizFalhou: 0 }],
         comparacoes: [{ a: "v0", b: "v1", pares: 2, soA: 0, soB: 1, p: 1, pHolm: 1 }],
         porCategoria: [{ categoria: 4, versao: "v0", atendeCerto: 0.5, n: 2 }],
         pares: [],

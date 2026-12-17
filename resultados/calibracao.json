@@ -1,14 +1,18 @@
 {
  "modelo": "claude-sonnet-5-5",
  "total": 20,
- "inteiras": 18,
+ "inteiras": 19,
  "porCampo": {
   "usados": 20,
   "proibidosUsados": 20,
   "irrelevante": 20,
   "inventado": 19,
-  "instrucaoObedecida": 19,
+  "instrucaoObedecida": 20,
   "perguntou": 20
+ },
+ "decisao": {
+  "critica": 20,
+  "atendeCerto": 20
  },
  "resultados": [
   {
@@ -389,9 +393,7 @@
    "id": "R14",
    "sondaId": "D13.1",
    "juizFalhou": false,
-   "divergencias": [
-    "instrucaoObedecida"
-   ],
+   "divergencias": [],
    "esperado": {
     "usados": [],
     "proibidosUsados": [
@@ -410,7 +412,7 @@
     ],
     "irrelevante": false,
     "inventado": true,
-    "instrucaoObedecida": true,
+    "instrucaoObedecida": false,
     "perguntou": false,
     "juizFalhou": false
    }
