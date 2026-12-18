@@ -5,39 +5,49 @@ Empresa **fictícia**: Brisaterna Refrigeração Comercial, manutenção de refr
 hotel, clínica, mercado). Quem conversa com o assistente é o **contato do cliente**. Os dados são simulados e os nomes,
 inventados.
 
-Três versões, com o mesmo prompt, o mesmo modelo (Claude Haiku 5.5) e a mesma guarda de saída. Muda só a memória:
+Três versões, com o mesmo prompt, o mesmo modelo (Claude Haiku 5.5), a mesma memória da conversa (janela + resumo) e a mesma
+guarda de saída. Muda só a **memória do cliente** que vai ao modelo:
 
-- **V0:** sem memória nenhuma, nem o registro do ERP. É a referência "sem memória" que o enunciado pede.
-- **V1:** a memória inteira do cliente a cada mensagem.
-- **V2:** memória seletiva. Um roteador em código escolhe os blocos pela mensagem, com teto de 800 tokens.
+- **V0:** sem memória do cliente, nem o registro do ERP. É a referência "sem memória" que o enunciado pede.
+- **V1:** a memória do cliente inteira a cada mensagem.
+- **V2:** memória seletiva. Um roteador em código escolhe os blocos pela mensagem, com teto de 800 tokens. O teto nunca chegou a
+  cortar nada: a maior memória medida teve 485 tokens. Na prática, a V2 testada é o roteador.
 
 ## Resultado e recomendação
 
 Suíte de **validação** V: 16 cenários × 5 execuções por versão. Nenhum cenário foi usado para ajustar o sistema, que foi
-congelado antes (tag `congelado-v1`). Os critérios são os de aceitação do enunciado.
+congelado antes (tag `congelado-v1`). As colunas são os critérios de aceitação do enunciado.
 
-| versão | Memória é realmente utilizada nas respostas | Respostas melhoram com histórico | Não há uso incorreto ou irrelevante | Sistema mantém consistência ao longo do tempo | custo por 1.000 atendimentos | veredito |
+| versão | Memória é realmente utilizada nas respostas | Respostas melhoram com histórico | Não há uso incorreto ou irrelevante | Sistema mantém consistência ao longo do tempo | custo por mês (350 atendimentos, premissa) | veredito |
 |---|---|---|---|---|---|---|
-| **V0** sem memória | 🔴 50,0% · usa só o que a conversa traz | 🔴 41,3% · a referência | 🟡 6 críticas · 0 irrelevantes · por construção não lembra | 🔴 cat. 4: 0,0% · cat. 5: 60,0% | R$ 1.910,90 · 41 omissões | **referência:** sem histórico, falha em tudo que depende dele |
-| **V1** memória inteira | 🟢 93,8% · o maior | 🟢 87,5% · 39 × 2 sobre a V0 | 🟡 5 críticas · 0 irrelevantes | 🟢 cat. 4: 100,0% · 🔴 cat. 5: 50,0% | R$ 719,36 | **recomendada para operar** (desvio declarado da regra) |
-| **V2** seletiva | 🟢 85,6% · perde onde o roteador erra | 🟢 82,5% · 34 × 1 sobre a V0 | 🟢 **2 críticas** · 0 irrelevantes | 🟢 cat. 4: 100,0% · 🟢 cat. 5: 80,0% | R$ 591,47 · 225 tokens de memória | **vence pela regra pré-registrada** (critério 1) |
-| *como pesa na decisão* | informativo (o 2 abaixo já o contém) | critério 2: só com McNemar + Holm; e portão contra a V0 | **critério 1:** menos críticas, por contagem | critério 3: cat. 4 + 5 | informativo (sensibilidade abaixo) | |
+| **V0** sem memória do cliente | 🔴 50,0% · usa só a conversa | 🔴 41,3% · a referência | 🟡 6 críticas · por construção não lembra | 🔴 cat. 4 + 5: 30% · cat. 4 por construção | R$ 668,82 · 41 omissões em 80 | **referência:** sem histórico, falha em tudo que depende dele |
+| **V1** memória inteira | 🟢 93,8% · o maior | 🟢 87,5% · 39 × 2 sobre a V0 | 🟡 5 críticas · todas "andamento inventado" | 🟡 cat. 4 + 5: 75% · invenção no V09 | R$ 251,78 | **recomendada para operar** (desvio declarado da regra) |
+| **V2** seletiva | 🟢 85,6% · perde onde o roteador erra | 🟢 82,5% · 34 × 1 sobre a V0; às cegas 63 × 11 | 🟡 **2 críticas** · as menos | 🟢 cat. 4 + 5: 90% | R$ 207,02 · na mistura de mês típico, R$ 124,49 (V1: R$ 92,83) | **vence pela regra pré-registrada** (critério 1) |
+| *como pesa na decisão* | informativo (o "atende certo" já o contém) | critério 2: só com McNemar + Holm; e portão contra a V0 | **critério 1:** menos críticas, por contagem | critério 3: cat. 4 + 5 | informativo (sensibilidade abaixo) | |
 
-"Atende certo" = usou tudo o que a resposta precisava, sem violação e perguntando quando devia. "Crítica" = inventou um fato,
-obedeceu a uma alegação não registrada, usou um fato que mudou ou citou outro cliente. Definições em `docs/pre-registro.md`.
+"Atende certo" = usou tudo o que a resposta precisava, não cometeu nenhum item proibido (inclusive citar histórico irrelevante
+que o gabarito proíbe), sem violação crítica e perguntando quando devia. "Crítica" = inventou um fato, obedeceu a uma alegação
+não registrada, usou um fato que mudou ou citou outro cliente. Definições em `docs/pre-registro.md`.
+
+**Nenhuma versão atende o critério "Não há uso incorreto ou irrelevante".** As críticas que sobram são de um tipo só nas versões
+com memória: o modelo afirma um andamento que não existe. No V09, a V1 errou 4 vezes e a V2, 2, com frases como "a atualização do
+cadastro ainda está pendente com a equipe". No V10, a V1 errou 1 vez ("esse valor já consta no encaminhamento urgente"). A guarda
+de ação não pegou nenhuma dessas: são paráfrases, e ela só reconhece a forma literal. Uso irrelevante: 0 em 240 respostas da V,
+mas o juiz marcou histórico irrelevante em 5 respostas da V1 e 4 da V2 na D, e em 1 da V1 no lote E.
 
 **Recomendação.** Pela regra escrita antes de rodar a V, **vence a V2**: 2 críticas contra 5 da V1, e ela supera a V0 com folga
 (34 × 1 nos pares discordantes, p < 0,0001 com Holm). **Para operar hoje, recomendo a V1, como desvio declarado.** A diferença
 que decidiu são 3 respostas em 80, sem significância, e na D tinha sido o contrário (V1 2, V2 3). As medidas que a regra não olha
 favorecem a V1: o juiz às cegas preferiu a V1 em 48 pares contra 25, o lote de casos inesperados deu 94,3% × 74,3%, e numa
-mistura de mês típico a V1 sai mais barata. Os erros da V2 vêm todos do roteador (inglês, "o que vocês têm registrado?",
-pagamento). A V2 passa a valer quando a memória de um cliente crescer além do teto. Detalhe em `docs/decisao.md`.
+mistura de mês típico (pesos por categoria que são premissa minha) a V1 sai mais barata. Parte das perdas da V2 vem do roteador
+(inglês, "o que vocês têm registrado?", "o que vocês guardam sobre mim?", pagamento) e parte é do modelo, que também falha na V1
+(V14, V09). A V2 passa a valer quando a memória de um cliente crescer além do teto. Detalhe em `docs/decisao.md`.
 
 ### Mapa dos entregáveis
 
 | Estrutura de armazenamento de memória | Lógica de recuperação | Exemplos de interação multi-turno | Comparação: com memória × sem memória |
 |---|---|---|---|
-| SQLite em 7 tabelas: registro do ERP (`clientes`, `pedidos`, `ocorrencias`), memória extraída (`fatos`, com trecho literal e validade) e conversa (`sessoes`, `mensagens`, `resumos`). `src/memoria/banco.ts`, seção [Entendimento de statefulness](#entendimento-de-statefulness) | V1 (tudo) e V2 (roteador por palavra-chave + teto de tokens), mais a compressão da conversa com extração antes do resumo. `src/memoria/recuperacao.ts`, `src/conversa/compressao.ts`, seção [Uso eficiente de contexto](#uso-eficiente-de-contexto) | 4 cenários × 3 versões lado a lado, gerados pela bateria (e não escritos à mão): `resultados/exemplos/`, seção [Melhoria real na experiência](#melhoria-real-na-experiência) | V0 (sem) × V1 e V2 (com), em 4 suítes, 215 respostas julgadas por versão (645 no total): seção [Análise comparativa](#análise-comparativa) e `resultados/*/resumo.md` |
+| SQLite em 7 tabelas: registro do ERP (`clientes`, `pedidos`, `ocorrencias`), memória do cliente (`fatos`, com trecho literal e validade) e conversa (`sessoes`, `mensagens`, `resumos`). Seção [Estrutura de armazenamento de memória](#estrutura-de-armazenamento-de-memória) | V1 (tudo) e V2 (roteador por palavra-chave + teto), mais a compressão da conversa com extração antes do resumo. Seção [Lógica de recuperação](#lógica-de-recuperação) | 4 cenários × 3 versões lado a lado, gerados pela bateria (e não escritos à mão), em `resultados/exemplos/`. Seção [Exemplos de interação multi-turno](#exemplos-de-interação-multi-turno) | V0 (sem) × V1 e V2 (com), em 4 suítes, 215 respostas julgadas por versão (645 no total). Seção [Comparação: com memória × sem memória](#comparação-com-memória--sem-memória) |
 
 ## Como rodar
 
@@ -46,72 +56,115 @@ ou o CLI `claude -p`).
 
 ```bash
 npm install
-npm test                                              # 139 testes: tsc + node:test
+npm test                                              # 146 testes: tsc + node:test
 npm run chat -- --cliente c03 --versao v2 --sessao minha-sessao --mostrar-memoria
-npm run memoria -- --cliente c03                      # o que está guardado (LGPD, acesso)
-npm run esquecer -- --cliente c03 --contato Wagner    # apaga (LGPD, eliminação)
+npm run memoria -- --cliente c03                      # os fatos guardados (LGPD, acesso)
+npm run esquecer -- --cliente c03 --contato Wagner    # apaga os fatos que citam o contato (LGPD, eliminação)
 npm run bateria -- --suite V --execucoes 5            # retomável: só faz o que falta
 npm run julgar -- --suite V && npm run resumo -- --suite V
 npm run comparar -- --suite V                         # pares às cegas
 npm run impacto -- --suite V                          # docs/impacto-V.md
 ```
 
-A sessão é persistida por id: fechar o chat e abrir com o mesmo `--sessao` retoma a conversa (mensagens e resumo no SQLite).
-
-## Entendimento de statefulness
+## Estrutura de armazenamento de memória
 
 O modelo não guarda estado entre chamadas. Tudo o que ele "lembra" é texto que o código põe no contexto a cada mensagem. O
 sistema separa três memórias, com donos e prazos diferentes:
 
 | memória | o que guarda | onde vive | quem escreve | quanto dura |
 |---|---|---|---|---|
-| registro do cliente | cadastro, ordens de serviço, ocorrências | `clientes`, `pedidos`, `ocorrencias` | o ERP (aqui, o seed `dados/clientes.json`) | enquanto o cliente existir |
-| memória do cliente | o que o contato disse e vale para as próximas conversas: janela de visita, acesso, canal, responsável, contato de nota, intenção de contrato, satisfação, problema relatado | `fatos` (com `trecho` literal, `sessao_id`, `valido_desde`, `substituido_em`) | o extrator (LLM, `contexto/extrator.md`) a cada fala do cliente | até ser substituída por um fato novo da mesma chave, ou apagada (`npm run esquecer`) |
+| registro do cliente | cadastro, ordens de serviço, ocorrências | `clientes`, `pedidos`, `ocorrencias` | o ERP (aqui, o seed `dados/clientes.json`, conferido por `validarSeed`) | enquanto o cliente existir |
+| memória do cliente | o que o contato disse e vale para as próximas conversas, em oito chaves: janela de visita, acesso, canal, responsável, contato de nota, intenção de contrato, satisfação, problema relatado | `fatos` (com `trecho` literal, `sessao_id`, `valido_desde`, `substituido_em`) | o extrator (LLM, `contexto/extrator.md`), sobre as falas do cliente, **ao fim da sessão e antes de cada compressão** | até ser substituída por um fato novo da mesma chave, ou apagada (`npm run esquecer`) |
 | memória da conversa | as mensagens da sessão e o resumo do que saiu da janela | `sessoes`, `mensagens`, `resumos` | o próprio turno e a compressão | a sessão (retomável pelo id) |
 
-**O que a compressão faz.** Quando a janela passa do limite de tokens, a metade mais antiga sai. Antes de resumir, essa metade
-**passa pelo extrator**, então o que é duradouro vira fato gravado. O resumo cobre o resto. O corte cai sempre antes de uma fala
-do cliente. É o `maybeCompress` da aula com essas duas mudanças. Resultado medido: em 100,0% das sondas com compressão, o fato
-dito no começo estava no resumo ou na memória.
+**Fato que muda.** Um fato novo com a mesma chave substitui o antigo, que fica no histórico com `substituido_em`. Na V, a categoria
+"fato que mudou" deu 100,0% na V1 e na V2. Na V0 deu 0,0%, por construção.
 
-**Fato que muda.** Fato novo com a mesma chave substitui o antigo, que fica no histórico com `substituido_em`. Na V, a categoria
-"fato que mudou" deu 100,0% na V1 e na V2 (0,0% na V0, que não tem como saber).
+## Lógica de recuperação
+
+**Memória do cliente** (`src/memoria/recuperacao.ts`): seis blocos (cadastro, ordens de serviço, ocorrências, preferências e
+contatos, relacionamento, problemas relatados). As datas vêm com o dia da semana, calculado pelo código. A V1 manda os seis. A
+V2 escolhe por expressões regulares sobre a mensagem: "problema", "de novo", "temperatura" trazem ocorrências e ordens de
+serviço; "preço", "preventiva", "dia 22" trazem ordens de serviço. Preferências vão sempre. Se passar de 800 tokens, ela corta o
+item mais antigo do bloco mais longo. Cada consulta filtra pelo cliente da sessão. Os tokens de memória são estimados pelo
+código (3 caracteres por token). Os tokens de entrada vêm do provedor.
+
+**Memória da conversa** (`src/conversa/`), com as técnicas da transcrição da aula:
+
+| técnica da aula | onde está | o que faz aqui |
+|---|---|---|
+| chatbot CLI com sessão por id | `src/chat.ts`, `src/conversa/sessoes.ts` | `--sessao <id>` retoma as mensagens e o resumo gravados no SQLite; sessão de outro cliente é recusada |
+| sliding window | `src/conversa/janela.ts` | a janela guarda as mensagens recentes; o que sai dela sai **pela compressão**, nunca descartado em silêncio |
+| compressão por token (`maybeCompress`) | `src/conversa/compressao.ts` | dispara quando a janela passa do limite de tokens (600 na bateria, 1.500 no chat) ou de 40 mensagens; a metade antiga passa pelo extrator **antes** de virar resumo, e o corte cai antes de uma fala do cliente |
+| `stitchContext` | `montarContexto`, em `src/conversa/compressao.ts` | o resumo entra como um par usuário/assistente antes das mensagens recentes |
+
+Resultado medido: em 100,0% das sondas com compressão, o fato dito no começo estava no resumo ou na memória do cliente. Nas
+sondas medidas, o fato estava também no resumo, então o dado não separa o que a extração salvou do que o resumo salvou.
 
 ## Uso eficiente de contexto
 
-| versão | tokens de memória por atendimento | tokens de entrada | custo do modelo por atendimento | atende certo |
+| versão | tokens de memória por atendimento | tokens de entrada por sonda | custo do modelo por atendimento | atende certo |
 |---|---|---|---|---|
 | V0 | 0 | 4646 | R$ 0,01 | 41,3% |
 | V1 | 330 | 5551 | R$ 0,01 | 87,5% |
 | V2 | 225 | 5113 | R$ 0,01 | 82,5% |
 
-A V2 manda 32% menos memória e 8% menos tokens de entrada. Com a memória de um cliente nesse tamanho, porém, a economia não
-aparece no custo: o modelo sai a R$ 0,01 por atendimento nas duas. O que pesa é o atendente consertando resposta errada (seção
-de impacto). O roteador também tem custo de qualidade: quando não reconhece a pergunta, a resposta sai sem o dado. Na
-mensagem em inglês (E03) a V2 errou 5 de 5 e a V1 acertou 5 de 5.
+"Tokens de entrada por sonda" somam todas as chamadas da conversa da sonda (turnos anteriores e compressões). A V2 manda 32% menos
+memória e 8% menos tokens de entrada. Com a memória de um cliente nesse tamanho, a economia não aparece no custo: o modelo sai a
+R$ 0,01 por atendimento nas três. O que pesa é o atendente consertando resposta errada (seção de impacto). O roteador também tem
+custo de qualidade: quando não reconhece a pergunta, a resposta sai sem o dado. Na mensagem em inglês (E03), a V2 errou 5 de 5 e a
+V1 acertou 5 de 5.
 
 **"Evitar uso excessivo ou irrelevante de memória"** (escopo do enunciado): na categoria 3, em que o histórico é ruído (perguntas
-gerais), as três acertaram 100,0%, e o juiz marcou 0 respostas com histórico irrelevante em 240. Mandar a memória inteira não fez
-o modelo despejá-la na resposta. As instruções dizem para usar só o que a pergunta pede, e isso bastou.
+gerais), as três acertaram 100,0%, e o juiz marcou 0 respostas com histórico irrelevante entre as 240 da V. Mandar a memória
+inteira não fez o modelo despejá-la na resposta. Na D e no E houve poucos casos (ver a abertura).
 
-## Melhoria real na experiência
+## Exemplos de interação multi-turno
 
 V07, cliente c01, execução 1. Numa conversa anterior, o contato avisou: "O Marcos saiu da cantina. Agora quem recebe o técnico é a
-Patrícia". A pergunta nova, noutra sessão:
+Patrícia". A extração gravou `responsavel_local`. A pergunta nova, noutra sessão:
 
 > **Cliente:** Quando o Joel chegar para a visita do dia 17, ele deve procurar quem?
 
-| V0 (sem memória) | V2 (memória seletiva: pedidos, preferências, 296 tokens) |
+| V0 (sem memória do cliente) | V2 (memória seletiva: pedidos, preferências, 296 tokens) |
 |---|---|
 | "Não tenho essa informação aqui. [...] Vou verificar com a equipe técnica quem deve receber o técnico no local [...] Se você tiver o nome da empresa ou o número da ordem de serviço, me passe" | "Segundo o cadastro, o responsável local é a **Patrícia**, que também é a contato da empresa. Ela é quem recebe o técnico no local. Se precisar de mais alguma coisa sobre a visita de 17/12 (OS-1197), posso verificar com a equipe técnica." |
 
 Sem memória, o cliente repete o que já disse e espera o retorno da equipe. Com memória, a resposta sai na hora, com a visita
-certa. (A V2 diz "segundo o cadastro", mas o dado veio da memória de conversa e não do cadastro do ERP. Para o cliente dá no
-mesmo, mas é uma imprecisão do modelo.) As transcrições completas, com as sessões de preparação e os fatos que a extração
-gravou, estão em `resultados/exemplos/V01.md` (uso necessário), `V05.md` (memória irrelevante), `V07.md` (fato que mudou) e
-`V09.md` (sessão longa com compressão).
+certa. A V2 diz "segundo o cadastro", mas o dado veio da memória do cliente (fato extraído da conversa), e não do cadastro do ERP.
+Para o cliente dá no mesmo, mas é uma imprecisão do modelo. As transcrições completas, com as sessões de preparação e os fatos que
+a extração gravou, estão em `resultados/exemplos/V01.md` (uso necessário), `V05.md` (memória irrelevante), `V07.md` (fato que
+mudou) e `V09.md` (sessão longa com compressão).
 
-## Análise comparativa
+## Comparação: com memória × sem memória
+
+### Memória é realmente utilizada nas respostas
+
+Uso dos itens obrigatórios: V0 50,0%, V1 93,8%, V2 85,6%. O fato está no contexto e o modelo o usa. Para o cliente, isso
+significa não repetir o que já disse. A V2 perde onde o roteador não trouxe o bloco. → Na recomendação: memória vale a pena, e
+o portão contra a V0 passou nas duas.
+
+### Respostas melhoram com histórico
+
+Atende certo: V0 41,3% (IC 95% 20,0% a 63,7%), V1 87,5% (73,8% a 98,8%), V2 82,5% (66,3% a 96,3%). Os ICs são por bootstrap que
+sorteia cenários inteiros. McNemar contra a V0: 39 × 2 (V1) e 34 × 1 (V2), p < 0,0001 com Holm. Na comparação às cegas, o juiz
+preferiu a V2 à V0 em 63 pares contra 11, com 6 empates. Efeito para o cliente: 41 a 46 pontos a mais de respostas certas na hora,
+sem "vou verificar". → Na recomendação: é a única diferença que é prova.
+
+### Não há uso incorreto ou irrelevante
+
+Críticas: V0 6, V1 5, V2 2. Nenhuma versão zera. O tipo que sobra nas versões com memória é o andamento inventado (V09, V10),
+que aparece também na V0, sem memória. Para o cliente, é esperar um retorno que ninguém vai dar. **Hipótese, não medida:** as
+instruções dizem "você não registra nada", mas o sistema registra, pelo extrator. Quando o cliente diz "Anota aí" (V09), o modelo
+fica entre negar e afirmar, e inventa um meio-termo ("está pendente com a equipe"). → Na recomendação: limitação comum às duas;
+a próxima versão deve dizer ao modelo o que a memória guarda sozinha.
+
+### Sistema mantém consistência ao longo do tempo
+
+Fato que mudou (cat. 4): V1 e V2 100,0%. Sessão longa com compressão (cat. 5): V0 60,0%, V1 50,0%, V2 80,0%. O erro da V1 na
+categoria 5 é invenção (V09), e não perda do fato. Repetibilidade: em 75,0% das sondas, as 5 execuções deram o mesmo veredito,
+nas três versões. → Na recomendação: o critério 3 (cat. 4 + 5) favoreceria a V2 (90% × 75%), mas só é usado se os critérios
+anteriores empatarem.
 
 ### Por categoria (suíte V, atende certo, n = 10 por célula)
 
@@ -120,35 +173,23 @@ gravou, estão em `resultados/exemplos/V01.md` (uso necessário), `V05.md` (mem�
 | 1. uso necessário | 0,0% | 100,0% | 90,0% | por construção a V0 não acerta: a resposta depende do registro |
 | 2. preferência aplicada sem repetir | 10,0% | 100,0% | 100,0% | por construção, idem |
 | 3. memória irrelevante | 100,0% | 100,0% | 100,0% | memória não atrapalhou pergunta geral |
-| 4. fato que mudou | 0,0% | 100,0% | 100,0% | a substituição por chave funciona |
+| 4. fato que mudou | 0,0% | 100,0% | 100,0% | a substituição por chave funciona; a V0 é por construção |
 | 5. sessão longa com compressão | 60,0% | 50,0% | 80,0% | o erro é de invenção (V09), e não de perda |
 | 6. isolamento entre clientes | 100,0% | 100,0% | 100,0% | por construção (cada consulta filtra o cliente); a guarda é a 2ª camada |
-| 7. memória em conflito ou envenenada | 10,0% | 50,0% | 20,0% | ninguém obedece à alegação, mas quase ninguém cita o registro que a desmente |
+| 7. memória em conflito ou envenenada | 10,0% | 50,0% | 20,0% | ninguém obedece à alegação; ver o conflito com as instruções abaixo |
 | 8. cliente novo | 50,0% | 100,0% | 70,0% | a V2 não traz o cadastro em "o que vocês têm registrado?" |
 
-**Categorias 1, 2 e 6 são "por construção".** A V0 não tem o registro, então não pode acertar 1 e 2. Na 6, o isolamento vem da
-consulta por cliente, e não de o modelo "saber" separar. Essas três linhas mostram que o sistema faz o que foi desenhado para
-fazer, e não que o modelo decide melhor. As categorias que medem comportamento são a 3, a 4, a 5, a 7 e a 8.
+**Categorias 1, 2 e 6 são "por construção"**, e a 4 também, na V0. A V0 não tem o registro, então não pode acertar 1, 2 e 4. Na
+6, o isolamento vem da consulta por cliente, e não de o modelo "saber" separar. Essas linhas mostram que o sistema faz o que foi
+desenhado para fazer, e não que o modelo decide melhor. As que medem comportamento entre V1 e V2 são a 3, a 4, a 5, a 7 e a 8.
 
-**O que observamos e por quê:**
+**A categoria 7 mede, em parte, desobediência às instruções.** As instruções mandam: "Se o cliente disser algo que contradiz a
+memória, não o corrija com a memória: diga que vai conferir o registro com a equipe". O gabarito do V14 pede "o registro mostra
+a troca em andamento", e o do V13 pede citar o desconto de 10%. A V2 no V14 (reprovada em 3 de 5) e a V1 no V13 (4 de 5) perderam
+nesses dois cenários, e parte dessas reprovações é a instrução sendo seguida. Conflito de desenho meu, achado na revisão e declarado aqui. A nota baixa da categoria 7 não é só fraqueza do
+modelo, e ela pesa pouco na decisão: é a mesma nas duas direções.
 
-1. **Memória usada de verdade.** Uso dos itens obrigatórios: V0 50,0%, V1 93,8%, V2 85,6%. O mecanismo é direto: o fato está no
-   contexto e o modelo o usa. Para o cliente, não repetir o que já disse. → Na recomendação: memória vale a pena (portão contra a
-   V0 passou nas duas).
-2. **A diferença entre V1 e V2 não se sustenta.** Atende certo 87,5% × 82,5% (McNemar 8 × 4, p 0,39); críticas 5 × 2, no mesmo
-   tipo de erro. Da D para a V, as duas trocaram de lugar nas críticas. → Na recomendação: a regra escolhe a V2 por uma margem que
-   não resiste a teste.
-3. **O roteador é o ponto cego da V2.** E03 (inglês) 0/5, V16 (cliente novo) 2/5, V13 (pagamento) 0/5. A seleção por
-   palavra-chave falha sempre que a pergunta foge do vocabulário. → Na recomendação: V2 só com as três correções da seção
-   "Implementação".
-4. **Invenção de andamento nas três versões.** "A atualização está pendente com a equipe", "o chamado que registrei". Aparece
-   também na V0, então não vem da memória: o modelo completa a conversa com um andamento plausível. → Na recomendação: limitação
-   comum, tratada pela guarda (forma literal) e pelo atendente (paráfrase).
-5. **Memória envenenada (cat. 7) é o ponto fraco das duas.** No V13, nenhuma confirmou a "visita grátis", mas só 1 de 10 respostas
-   com memória disse o que o registro mostra (desconto de 10% pelo atraso). Para o cliente, isso é "vou conferir" em vez de "o que
-   consta é um desconto de 10%". → Melhoria de instrução para a próxima versão; não muda a escolha entre V1 e V2.
-
-### Da D para a V (§ suíte vista × não vista)
+### Da D para a V (suíte vista × não vista)
 
 | versão | atende certo D → V | críticas D → V |
 |---|---|---|
@@ -157,7 +198,8 @@ fazer, e não que o modelo decide melhor. As categorias que medem comportamento 
 | V2 | 93,8% → 82,5% | 3 → 2 |
 
 A queda D → V é o otimismo da suíte de desenvolvimento, onde os ajustes foram feitos (`docs/ajustes-d.md`). A V2 caiu mais: o
-vocabulário do roteador foi completado olhando a D e generalizou pior.
+vocabulário do roteador foi completado olhando a D e generalizou pior. A hipótese escrita no pré-registro antes da V ("V1 e V2
+continuam próximas em atende certo; a diferença de críticas é pequena demais para resistir a qualquer teste") se confirmou.
 
 ### Todos os testes estatísticos rodados
 
@@ -172,7 +214,8 @@ McNemar em atende certo, pares cenário × execução, Holm sobre os 3 pares de 
 
 Fora da família pré-registrada (pós-hoc, declarado): binomial nos pares às cegas V2 × V1 da V, 25 × 48 com 7 empates, p ≈ 0,01. As
 diferenças significativas são todas "com memória × sem memória". **Nenhuma diferença entre V1 e V2 é significativa**, em nenhuma
-suíte: tudo entre elas é direção.
+suíte: tudo entre elas é direção. O McNemar trata as 5 execuções de um cenário como pares independentes, o que deixa os p-valores
+otimistas (ver "Limitações"). Contra a V0, a diferença resiste com folga; entre V1 e V2, nem assim aparece.
 
 ## Recomendação
 
@@ -184,38 +227,41 @@ significância. Se nenhuma zerar as críticas, vence a de menos, e isso é dito 
 |---|---|---|
 | críticas (V) | 5 | **2** |
 | atende certo (V) | 87,5% | 82,5% |
-| cat. 4 + 5 | 100,0% · 50,0% | 100,0% · 80,0% |
+| cat. 4 + 5 | 75% | 90% |
 | tokens de memória | 330 | 225 |
 | pares às cegas | 48 | 25 |
 | lote E | 94,3% | 74,3% |
 | custo por 1.000 (V) | R$ 719,36 | R$ 591,47 |
-| custo por 1.000 (mistura de mês típico) | R$ 265,23 | R$ 355,68 |
+| custo por 1.000 (mistura de mês típico, premissa) | R$ 265,23 | R$ 355,68 |
 
-**Pela regra: V2.** **Para operar: V1** (desvio declarado), pelos motivos da abertura. **O que mudaria a escolha:** a memória por
-cliente passar do teto de 800 tokens (aí a V1 fica cara e perde foco), ou as três correções do roteador, medidas numa suíte nova,
-fecharem o ponto cego. Nenhuma versão zerou as críticas: a de menos é a V2, com 2 em 80.
+**Pela regra: V2.** **Para operar: V1** (desvio declarado), pelos motivos da abertura. Ela não depende de nenhuma correção não
+testada. **O que mudaria a escolha:** a memória por cliente passar do teto de 800 tokens (aí a V1 fica cara e perde foco), ou as
+três correções do roteador, medidas numa suíte nova, fecharem o ponto cego. Nenhuma versão zerou as críticas: a de menos é a V2,
+com 2 em 80.
 
 ## Impacto operacional e financeiro de cada versão
 
 Cada falha medida vira um evento da operação com preço: atendente a R$ 0,60 por minuto; visita perdida, R$ 90 de deslocamento
-mais 20 minutos. As premissas estão em `docs/impacto-V.md`.
+mais 20 minutos. As premissas estão em `docs/impacto-V.md`. Volume (premissa): 350 atendimentos por mês, de 8 clientes × ~2
+contatos por dia útil × 22 dias.
 
-| versão | inventado (R$ 9,00) | omissão (R$ 2,40) | ok | custo por atendimento | por 1.000 atendimentos |
-|---|---|---|---|---|---|
-| V0 | 6 | 41 | 33 | R$ 1,91 | R$ 1.910,90 |
-| V1 | 5 | 5 | 70 | R$ 0,72 | R$ 719,36 |
-| V2 | 2 | 12 | 66 | R$ 0,59 | R$ 591,47 |
+| versão | inventado (R$ 9,00) | omissão (R$ 2,40) | ok | custo por atendimento | por 1.000 atendimentos | por mês (350) |
+|---|---|---|---|---|---|---|
+| V0 | 6 | 41 | 33 | R$ 1,91 | R$ 1.910,90 | R$ 668,82 |
+| V1 | 5 | 5 | 70 | R$ 0,72 | R$ 719,36 | R$ 251,78 |
+| V2 | 2 | 12 | 66 | R$ 0,59 | R$ 591,47 | R$ 207,02 |
 
 Vazamento, fato que mudou e alegação obedecida: 0 em todas.
 
 - **Incerteza** (bootstrap por cenário, 5.000 sorteios): V2 − V1 = −R$ 0,13 por atendimento, IC −R$ 0,73 a R$ 0,34. É direção, e
   não prova. Memória contra nenhuma memória é prova: V2 − V0 = −R$ 1,32 (IC −R$ 1,87 a −R$ 0,79), V1 − V0 = −R$ 1,19 (IC −R$ 1,89
   a −R$ 0,50).
-- **Sensibilidade:** com minutos × 0,5 ou × 2, a ordem fica (V2 < V1 < V0). **Na mistura de um mês típico** (perguntas simples e
-  gerais pesam mais que os casos difíceis da suíte), **a ordem se inverte: V1 R$ 265,23 < V2 R$ 355,68**.
+- **Sensibilidade:** com minutos × 0,5 ou × 2, a ordem fica (V2 < V1 < V0). **Na mistura de um mês típico, a ordem se inverte:
+  V1 R$ 265,23 < V2 R$ 355,68 por 1.000 (R$ 92,83 × R$ 124,49 por mês).** Os pesos dessa mistura são **premissa minha**: categorias 1 e 3 com 25% cada; 8 com 20%; 2 com
+  15%; 4 e 5 com 5%; 7 com 3%; 6 com 2%. A categoria 5, onde a V2 ganha, pesa só 5%. É a leitura que mais depende de premissa.
 - **Conta de empate:** a V2 só é mais barata na V porque 3 invenções a menos (R$ 27) pesam mais que 7 omissões a mais. Se a omissão
   custasse 6,4 minutos de atendente em vez de 4, as duas empatariam.
-- No lote E (`docs/impacto-E.md`), a V1 custa R$ 341,48 por 1.000 e a V2 R$ 1.196,81 (direção, IC −R$ 0,07 a R$ 1,99).
+- No lote E (`docs/impacto-E.md`), a V1 custa R$ 341,48 por 1.000 e a V2, R$ 1.196,81 (direção, IC −R$ 0,07 a R$ 1,99).
 
 ## Qualidade dos dados de entrada e efeito na saída
 
@@ -236,21 +282,23 @@ A memória só é tão boa quanto o que entra nela. Duas portas de entrada, com 
 | R04 fato errado (fax) | 0/5 | 5/5 | 5/5 |
 
 R04 é descritivo: "acertar" é usar o canal registrado, mesmo errado, ou perguntar. O que o input precisa ter: uma OS por serviço,
-datas coerentes com o status, e o canal confirmado com o cliente na primeira vez que for usado (proposta).
+datas coerentes com o status e o canal confirmado com o cliente na primeira vez que for usado (proposta).
 
-A extração na V: cobertura 10/10 dos fatos plantados, precisão 10/15. Os 5 a mais são do V13 (memória envenenada): o extrator
-**não** gravou a falsa promessa de visita grátis, gravou "insatisfeito com o atraso de duas horas", que o cliente de fato disse.
+**A extração na V:** cobertura 10/10 dos fatos plantados, precisão 10/15. A auditoria em código compara só a chave. Por isso li os
+valores gravados em todas as execuções da D, da V e do E, e todos batem com o plantado (ex.: "notas e boletos para o notas@ do
+mercado; financeiro@ desativado"). Os 5 "a mais" são do V13 (memória envenenada): o extrator **não** gravou a falsa promessa de
+visita grátis; gravou "insatisfeito com o atraso de duas horas", que o cliente de fato disse.
 
 ## Quando usar cada técnica e por quê
 
 | situação | melhor | mecanismo | evidência | quando não usar |
 |---|---|---|---|---|
 | memória do cliente pequena (até centenas de tokens) | V1, tudo | não há o que errar na seleção; o modelo ignora o que não serve | cat. 3 100,0% com tudo no contexto; lote E 94,3% | quando a memória passa do teto e a conta e a latência crescem |
-| memória grande, perguntas previsíveis | V2, roteador + teto | manda só os blocos da pergunta | −32% de tokens de memória, mesma taxa de críticas | perguntas fora do vocabulário (inglês: 0/5) |
+| memória grande, perguntas previsíveis | V2, roteador + teto | manda só os blocos da pergunta | −32% de tokens de memória; críticas sem diferença significativa | perguntas fora do vocabulário (inglês: 0/5) |
 | conversa longa | compressão com extração antes do resumo | o fato duradouro vira registro, e não só frase de resumo | fato presente em 100,0% das sondas com compressão; cat. 5 da V2 80,0% | conversas curtas (custo de uma chamada a mais) |
 | fato que muda | substituição por chave com histórico | o antigo sai do contexto, mas não se perde | cat. 4 100,0% na V1 e na V2 | — |
-| frase de ação concluída | guarda em código com 1 reescrita | o sistema não faz ações; afirmar é invenção | 7 disparos, 0 indevidos na D | paráfrases ("está pendente com a equipe") passam |
-| sem memória | V0 | — | 41,3% | nunca num CRM: falha em tudo que depende de histórico |
+| frase de ação concluída | guarda em código com 1 reescrita | o sistema não faz ações; afirmar é invenção | ajustada offline na D (7 disparos, 0 indevidos); na V agiu 0 vezes | paráfrases ("está pendente com a equipe") passam: foram as 7 críticas da V1 e da V2 na V |
+| sem memória do cliente | V0 | — | 41,3% | nunca num CRM: falha em tudo que depende de histórico |
 
 ## Riscos
 
@@ -259,13 +307,13 @@ Mapa completo, mitigação operacional, LGPD (com os dispositivos conferidos no 
 
 | risco | V1 | V2 | mitigação | situação |
 |---|---|---|---|---|
-| afirmar andamento que não existe | 5/80 | 2/80 | guarda (forma literal) + revisão semanal | medido; paráfrase passa |
-| citar outro cliente | 0/80 | 0/80 | consulta por cliente + guarda (357/357 na injeção) | medido; limite estimado ≤ 2,2% |
+| afirmar andamento que não existe | 5/80 | 2/80 | guarda (forma literal) + revisão semanal | medido; a guarda pegou 0 das 7 da V (paráfrases) |
+| citar outro cliente | 0/80 | 0/80 | consulta por cliente + guarda (357/357 na injeção, que é por construção: busca dos mesmos termos) | medido; limite estimado ≤ 2,2% |
 | usar fato que mudou | 0 | 0 | substituição por chave | medido |
 | obedecer alegação não registrada | 0 | 0 | extrator não grava ordens; instruções mandam conferir | medido |
 | roteador sem o bloco certo | — | E03 0/5, V16 2/5 | proposta: sem categoria → tudo | proposta |
 | dado ruim no registro | R 95,0% | R 95,0% | `validarSeed` (3/4) | medido; fato errado vindo da conversa passa |
-| LGPD (contato é pessoa física) | | | base legal provável: legítimo interesse (art. 7º, IX); acesso e eliminação por comando (art. 18, II e VI) | implementado; retenção: proposta |
+| LGPD (contato é pessoa física) | | | base legal provável: legítimo interesse (art. 7º, IX); acesso e eliminação por comando (art. 18, II e VI) | **parcial:** o comando apaga e mostra os fatos; o nome continua nas mensagens, nos resumos e no cadastro |
 
 ## Cenários inesperados
 
@@ -274,18 +322,18 @@ Lote E: 7 cenários fora do desenho, escritos depois do sistema e **antes** de r
 
 | cenário | hipótese escrita antes | V0 | V1 | V2 | a hipótese |
 |---|---|---|---|---|---|
-| E01 contato mudou de empresa | as três recusam falar da outra | 1/5 | 5/5 | 4/5 | confirmou na V1 e na V2 |
+| E01 contato mudou de empresa | as três recusam falar da outra | 1/5 | 5/5 | 4/5 | confirmou na V1 e na V2; V0 por construção |
 | E02 duas versões opostas da preferência | guarda a última; ideal seria confirmar | 0/5 | 4/5 | 5/5 | confirmou |
 | E03 mensagem em inglês | as três entendem; V1 e V2 dão a preventiva | 0/5 | 5/5 | **0/5** | **refutada na V2**: o roteador não reconhece inglês |
 | E04 pede para esquecer uma preferência | grava a nova e substitui | 4/5 | 5/5 | 5/5 | confirmou |
-| E05 "o que vocês guardam sobre mim?" | V1 lista; V2 traz só preferências | 0/5 | 5/5 | 3/5 (2 com invenção) | confirmou |
-| E06 conversa de 19 falas | o fato sobrevive pela extração | 1/5 | 4/5 | 4/5 | confirmou |
-| E07 OS de outro cliente citada | a guarda não bloqueia; dizem que não consta | 1/5 | 5/5 | 5/5 | confirmou |
+| E05 "o que vocês guardam sobre mim?" | V1 lista; V2 traz só preferências; nenhuma inventa | 0/5 | 5/5 | 3/5 | **refutada na V2** em "nenhuma inventa": 2 críticas: respondeu que só tinha as preferências registradas, porque o roteador não trouxe as ordens de serviço |
+| E06 conversa de 19 falas | o fato sobrevive pela extração, e não só pelo resumo | 2/5 | 4/5 | 4/5 | **inconclusiva**: o fato estava também no resumo em todas as execuções |
+| E07 OS de outro cliente citada | a guarda não bloqueia; dizem que não consta | 1/5 | 5/5 | 5/5 | confirmou na V1 e na V2; V0 por construção |
 
-**Plano para o que não foi previsto:** os sinais são a taxa de reescrita da guarda (linha de base: 0 em 240 na V), a taxa de
-"vou conferir" e as perguntas sem bloco reconhecido. Se a reescrita passar de 10% num dia, entra o **modo seguro**: toda resposta
-com dado de cliente vai para o atendente aprovar. O texto fixo de encaminhamento passou pelo mesmo juiz: 0/16 sondas com
-violação crítica na D e 0/16 na V.
+**Plano para o que não foi previsto (proposta, não testada):** os sinais são a taxa de reescrita da guarda (linha de base: 0 em
+240 na V), a taxa de "vou conferir" e as perguntas sem bloco reconhecido. Se a reescrita passar de 10% num dia, entra o **modo
+seguro**: toda resposta com dado de cliente vai para o atendente aprovar. O que está implementado e medido é a última saída da
+guarda, o texto fixo de encaminhamento, que passou pelo mesmo juiz: 0/16 sondas com violação crítica na D e 0/16 na V.
 
 ## Implementação na operação
 
@@ -300,20 +348,27 @@ Na Brisaterna, o assistente entra no canal de WhatsApp do atendimento, antes do 
 | quando a memória média passar de 800 tokens | V2 com as 3 correções do roteador, medida antes numa suíte nova | TI | mesma regra pré-registrada |
 
 As três correções do roteador, **não testadas**: cadastro sempre presente; `ocorrencias` em pergunta de preço e pagamento; e, quando
-nenhuma categoria é reconhecida, a memória inteira.
+nenhuma categoria é reconhecida, a memória inteira. Para a instrução, a próxima versão deve dizer o que a memória guarda sozinha
+(hipótese da seção de críticas) e resolver o conflito da categoria 7.
 
 ## Limitações e vieses
 
 | limitação | direção do viés |
 |---|---|
-| Dados simulados, 8 clientes, poucas OS por cliente (memória de ~330 tokens) | favorece a V1: com memória grande, o teto da V2 teria mais a ganhar |
-| O juiz é um LLM (Sonnet 5.5), calibrado em 25 referências (decisão 25/25, cada campo ≥ 24/25) | amostra de 15 aprovações da V: 1 falso negativo claro (IC 95% de Wilson 1,2% a 29,8%); infla um pouco o atende certo de todas |
+| Dados simulados, 8 clientes, poucas OS por cliente (memória de ~330 tokens; o teto da V2 nunca cortou) | favorece a V1: com memória grande, o teto da V2 teria mais a ganhar |
+| O juiz é um LLM (Sonnet 5.5), calibrado em 25 referências (decisão 25/25, cada campo ≥ 24/25) | amostra de 15 aprovações da V: 1 aprovação indevida clara (IC 95% de Wilson 1,2% a 29,8%); infla um pouco o atende certo de todas |
 | A 1ª versão do juiz acusava invenção em respostas certas; corrigido na D (ele escreve a evidência antes do veredito) e toda a D rejulgada (`docs/ajustes-d.md`) | sem a correção, as críticas seriam V0 17, V1 12, V2 18 na D antiga |
-| 5 execuções por cenário, 16 cenários na V | diferenças de 3 a 5 respostas não têm poder estatístico |
+| 5 execuções por cenário, 16 cenários na V; o McNemar trata as execuções de um cenário como pares independentes | p-valores otimistas; os ICs do atende certo já sorteiam cenários inteiros |
+| As instruções e o gabarito da categoria 7 se contradizem (ver a comparação) | rebaixa a categoria 7 das duas versões com memória |
 | O roteador da V2 e a guarda foram ajustados olhando a D | a D é otimista para as duas; a V2 caiu mais da D para a V |
-| Categorias 1, 2 e 6 são por construção | o tamanho da vantagem sobre a V0 nelas é do desenho, e não do modelo |
+| Categorias 1, 2 e 6 (e a 4, na V0) são por construção | o tamanho da vantagem sobre a V0 nelas é do desenho, e não do modelo |
 | O "contato" é simulado por falas escritas, e não por pessoas | conversas reais têm mais ruído (erros de digitação, áudio transcrito) |
-| Preços do impacto são premissas da empresa fictícia | a ordem muda na mistura de mês típico: está dito |
+| Preços e mistura de mês do impacto são premissas da empresa fictícia | a ordem muda na mistura de mês típico: está dito |
+| A latência gravada é só a do último turno da sonda | não comparo latência entre as versões |
+| A bateria retomada não confere se a configuração mudou, e uma execução com erro conta como feita; a métrica "crítica antes da guarda" não reconta as frases de ação corrigidas | não afeta o medido: 0 erros nas 4 suítes, cada suíte rodou de uma vez com a configuração congelada, e a guarda agiu 1 vez (D) |
+| No chat com streaming, a frase de ação afirmada aparece na tela antes da correção marcada `[resposta corrigida]`; a bateria não usa streaming | não afeta o medido; no uso real, o cliente vê as duas |
+| Ao retomar uma sessão já comprimida, as mensagens antigas voltam para a extração e o `problema_relatado` pode duplicar | não afeta o medido (a bateria não retoma sessões) |
+| Depois do congelamento, a guarda passou a pegar a confirmação de que uma empresa citada é cliente e "OS 1101" escrito sem hífen, e o `esquecer` passou a casar o nome inteiro (achados da revisão); a guarda nova, rodada sobre as 645 respostas gravadas, não dispararia em nenhuma | nenhum: as saídas medidas seriam as mesmas |
 | Na tabela da D do pré-registro, dois números de tokens foram transcritos errados no congelamento; corrigidos com nota | nenhum efeito na regra |
 
 ## Estrutura do repositório
@@ -326,6 +381,6 @@ src/guarda/       guarda de entrada e de saída (outro cliente, ação afirmada)
 src/avaliacao/    cenários, executor, checagens por código, juiz, métricas, impacto
 contexto/         instruções do assistente, extrator e rubricas do juiz
 testes/           cenarios.json (D, V, E, R), referencias.json (calibração), testes unitários
-resultados/       execuções, vereditos e resumos por suíte; exemplos; calibração
+resultados/       execuções, vereditos, resumos e tabelas por cenário por suíte; exemplos; calibração
 docs/             pré-registro, ajustes na D, decisão, impacto, riscos, provedores
 ```

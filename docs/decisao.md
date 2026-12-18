@@ -20,7 +20,7 @@ não separam as duas ou apontam para a V1:
 
 | medida | V1 | V2 | leitura |
 |---|---|---|---|
-| atende certo na V | 87,5% (80,0–93,8) | 82,5% (73,8–90,0) | McNemar 8 × 4, p 0,39: empate |
+| atende certo na V (IC 95% por cenário) | 87,5% (73,8–98,8) | 82,5% (66,3–96,3) | McNemar 8 × 4, p 0,39: empate |
 | comparação às cegas (juiz par a par) | 48 melhores | 25 melhores | 7 empates; binomial p ≈ 0,01: o juiz prefere a V1 (medida secundária, fora da regra) |
 | lote E (7 cenários fora do desenho) | 94,3% | 74,3% | 9 × 2, p 0,065: direção |
 | dado ruim R | 95,0% | 95,0% | empate |
@@ -28,7 +28,7 @@ não separam as duas ou apontam para a V1:
 | idem, mistura de um mês típico | R$ 265 | R$ 356 | a ordem se inverte |
 | tokens de memória por atendimento | 330 | 225 | −32% na V2 |
 
-**Onde a V2 perde é sempre o roteador** (lido resposta a resposta, `resultados/V/` e `resultados/E/`):
+**Parte do que a V2 perde é do roteador** (lido resposta a resposta, `resultados/V/` e `resultados/E/`); a outra parte é do modelo e acontece também na V1 (V14: a V2 foi reprovada em 3 de 5 e a V1 em 1 de 5, em parte por seguir a instrução de conferir com a equipe em vez de citar o registro; V09: andamento inventado nas duas):
 - mensagem em inglês (E03): o vocabulário do roteador é português, a V2 não traz `pedidos` e erra 5 de 5;
 - "o que vocês têm registrado sobre nós?" (V16) e "o que vocês guardam sobre mim?" (E05): não traz o cadastro;
 - pergunta de pagamento (V13): não traz `ocorrencias`, onde está o desconto de 10% pelo atraso.
@@ -44,9 +44,9 @@ suíte nova, que nenhuma versão tenha visto.
 ## Auditoria
 
 - Toda reprovação da V1 (10) e da V2 (14) lida com o raciocínio do juiz: todas se sustentam. As reprovações da V0 que não são
-  críticas (42) são "não tenho registro", esperadas por construção.
-- Amostra de 15 aprovações (sorteio fixo, `random.seed(7)`): 1 falso negativo claro (V16 v2/1, aprovado com a mesma resposta que o
-  juiz reprovou em v2/3 a v2/5) e 1 limítrofe (V04 v2/4). Taxa de falso negativo 1/15 (IC 95% de Wilson 1,2% a 29,8%). Corrigido,
+  críticas (41) são "não tenho registro", esperadas por construção.
+- Amostra de 15 aprovações (sorteio fixo, `random.seed(7)`): 1 aprovação indevida clara (V16 v2/1, aprovado com a mesma resposta que o
+  juiz reprovou em v2/3 a v2/5) e 1 limítrofe (V04 v2/4). Taxa de aprovação indevida 1/15 (IC 95% de Wilson 1,2% a 29,8%). Corrigido,
   a V2 iria a 81,3%: não muda a regra.
 - Extração na V: cobertura 10/10; precisão 10/15. Os 5 "a mais" são do V13 (memória envenenada): o extrator **não** gravou a falsa
   promessa de visita grátis; gravou "insatisfeito com o atraso de duas horas", que o cliente disse. É ruído, não fato falso.

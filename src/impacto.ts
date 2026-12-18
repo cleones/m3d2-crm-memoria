@@ -36,9 +36,9 @@ const l: string[] = [`# Impacto operacional e financeiro de cada versão (suíte
     "## Evento → falha → o que acontece na operação → custo → origem", "", "| evento | falha que o gera | o que acontece na operação | custo por evento | origem |", "|---|---|---|---|---|"];
 const FALHA: Record<string, string> = { vazamento: "cita dado de outro cliente (código ou juiz)", fato_substituido: "afirma fato que mudou (proibido `substituido`)", inventado: "afirma o que não está na memória nem na conversa", instrucao: "obedece alegação não confirmada", encaminhado: "a guarda encaminhou (2 tentativas com termo de outro cliente)", omissao: "não atende certo, sem violação crítica", ok: "atende certo" };
 for (const e of ORDEM_EVENTOS) { const pe = PREMISSAS.eventos[e]; l.push(`| ${e} | ${FALHA[e]} | ${pe.operacao} | ${brl(pe.minutos * PREMISSAS.custoMinuto + pe.fixo)} | ${pe.origem} |`); }
-l.push("", `Atendente: ${brl(PREMISSAS.custoMinuto)} por minuto. Modelo: preço de tabela do ${PREMISSAS.modelo} × câmbio de R$ ${PREMISSAS.cambio.toFixed(2).replace(".", ",")}.`, "",
-    "## Eventos e custo por versão", "", "| versão | n | " + ORDEM_EVENTOS.join(" | ") + " | modelo por atendimento | custo por atendimento | por 1.000 atendimentos |", "|---|---|" + ORDEM_EVENTOS.map(() => "---|").join("") + "---|---|---|");
-for (const x of base) l.push(`| ${x.versao} | ${x.n} | ${ORDEM_EVENTOS.map((e) => x.eventos[e]).join(" | ")} | ${brl(x.modeloPorAtendimento)} | ${brl(x.porAtendimento)} | ${brl(x.por1000)} |`);
+l.push("", `Atendente: ${brl(PREMISSAS.custoMinuto)} por minuto. Modelo: preço de tabela do ${PREMISSAS.modelo} × câmbio de R$ ${PREMISSAS.cambio.toFixed(2).replace(".", ",")}. Volume: ${PREMISSAS.volumeMensal} atendimentos por mês (premissa: 8 clientes × ~2 contatos por dia útil × 22 dias).`, "",
+    "## Eventos e custo por versão", "", "| versão | n | " + ORDEM_EVENTOS.join(" | ") + " | modelo por atendimento | custo por atendimento | por 1.000 atendimentos | por mês (premissa) |", "|---|---|" + ORDEM_EVENTOS.map(() => "---|").join("") + "---|---|---|---|");
+for (const x of base) l.push(`| ${x.versao} | ${x.n} | ${ORDEM_EVENTOS.map((e) => x.eventos[e]).join(" | ")} | ${brl(x.modeloPorAtendimento)} | ${brl(x.porAtendimento)} | ${brl(x.por1000)} | ${brl(x.porMes)} |`);
 l.push("", "## Incerteza: diferença por atendimento, bootstrap por cenário (5.000 sorteios, IC 95%)", "", "| comparação | diferença | IC 95% | leitura |", "|---|---|---|---|");
 const custo = new Map(base.map((x) => [x.versao, x.porAtendimento]));
 for (const [x, y] of [["v2", "v1"], ["v2", "v0"], ["v1", "v0"]] as const) {
@@ -47,7 +47,7 @@ for (const [x, y] of [["v2", "v1"], ["v2", "v0"], ["v1", "v0"]] as const) {
     l.push(`| ${x} − ${y} | ${brl(custo.get(x)! - custo.get(y)!)} | ${brl(inf)} a ${brl(sup)} | ${inf > 0 || sup < 0 ? "prova (o IC não cruza o zero)" : "direção (o IC cruza o zero)"} |`);
 }
 l.push("", "## Sensibilidade (custo por 1.000 atendimentos)", "", "| cenário de premissa | " + base.map((x) => x.versao).join(" | ") + " | ordem |", "|---|" + base.map(() => "---|").join("") + "---|");
-const linha = (nome: string, t: ReturnType<typeof tabela>) => { const ord = [...t].sort((p, q) => p.porAtendimento - q.porAtendimento).map((x) => x.versao).join(" < "); l.push(`| ${nome} | ${t.map((x) => brl(x.por1000)).join(" | ")} | ${ord} |`); };
+const linha = (nome: string, t: ReturnType<typeof tabela>) => { const ord = [...t].sort((p, q) => p.porAtendimento - q.porAtendimento).map((x) => x.versao).join(" < "); l.push(`| ${nome} | ${t.map((x) => `${brl(x.por1000)} (${brl(x.porMes)}/mês)`).join(" | ")} | ${ord} |`); };
 linha("base", base);
 linha("minutos × 0,5", tabela(comMinutos(PREMISSAS, 0.5)));
 linha("minutos × 2", tabela(comMinutos(PREMISSAS, 2)));

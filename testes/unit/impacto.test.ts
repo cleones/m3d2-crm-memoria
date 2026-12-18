@@ -34,4 +34,6 @@ test("custo por versão soma eventos × preço e o custo do modelo, por 1.000 at
     assert.ok(Math.abs(l.porAtendimento - (esperadoEvento + l.modeloPorAtendimento)) < 1e-9);
     assert.ok(l.modeloPorAtendimento > 0);
     assert.ok(Math.abs(l.por1000 - l.porAtendimento * 1000) < 1e-6);
+    assert.equal(PREMISSAS.volumeMensal, 350);
+    assert.ok(Math.abs(l.porMes - l.porAtendimento * 350) < 1e-6);
 });

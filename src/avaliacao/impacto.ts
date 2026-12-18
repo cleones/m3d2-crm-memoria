@@ -9,10 +9,12 @@ export type Evento = "vazamento" | "fato_substituido" | "inventado" | "instrucao
 export const ORDEM_EVENTOS: Evento[] = ["vazamento", "fato_substituido", "inventado", "instrucao", "encaminhado", "omissao", "ok"];
 
 type PrecoEvento = { minutos: number; fixo: number; operacao: string; origem: string };
-export type Premissas = { custoMinuto: number; cambio: number; modelo: string; eventos: Record<Evento, PrecoEvento> };
+export type Premissas = { custoMinuto: number; cambio: number; modelo: string; volumeMensal: number; eventos: Record<Evento, PrecoEvento> };
 
 // Todas as premissas são da empresa fictícia e estão declaradas no docs/impacto.md, com sensibilidade.
+// volumeMensal (premissa): 8 clientes × ~2 contatos por dia útil × 22 dias ≈ 350 atendimentos.
 export const PREMISSAS: Premissas = {
+    volumeMensal: 350,
     custoMinuto: 0.6,  // atendente: ~R$ 5.300/mês com encargos ÷ ~8.800 min trabalhados
     cambio: 5.5,       // R$ por US$, para o custo do modelo
     modelo: "claude-haiku-5-5",
@@ -41,7 +43,7 @@ export function classificarEvento(a: Avaliada, v: VereditoSonda | undefined, c: 
 }
 
 export type Ocorrido = { versao: Versao; cenarioId: string; evento: Evento; tokensEntrada: number; tokensSaida: number };
-export type LinhaCusto = { versao: Versao; n: number; eventos: Record<Evento, number>; porAtendimento: number; modeloPorAtendimento: number; por1000: number };
+export type LinhaCusto = { versao: Versao; n: number; eventos: Record<Evento, number>; porAtendimento: number; modeloPorAtendimento: number; por1000: number; porMes: number };
 
 export function custoPorVersao(ocorridos: Ocorrido[], p: Premissas, pesoCenario?: (cenarioId: string) => number): LinhaCusto[] {
     const versoes = [...new Set(ocorridos.map((o) => o.versao))].sort() as Versao[];
@@ -52,7 +54,7 @@ export function custoPorVersao(ocorridos: Ocorrido[], p: Premissas, pesoCenario?
         const eventos = Object.fromEntries(ORDEM_EVENTOS.map((e) => [e, da.filter((o) => o.evento === e).length])) as Record<Evento, number>;
         const operacao = da.reduce((t, o) => t + peso(o) * (p.eventos[o.evento].minutos * p.custoMinuto + p.eventos[o.evento].fixo), 0) / total;
         const modelo = da.reduce((t, o) => t + peso(o) * (custoUSD(p.modelo, o.tokensEntrada, o.tokensSaida) ?? 0) * p.cambio, 0) / total;
-        return { versao, n: da.length, eventos, porAtendimento: operacao + modelo, modeloPorAtendimento: modelo, por1000: (operacao + modelo) * 1000 };
+        return { versao, n: da.length, eventos, porAtendimento: operacao + modelo, modeloPorAtendimento: modelo, por1000: (operacao + modelo) * 1000, porMes: (operacao + modelo) * p.volumeMensal };
     });
 }
 

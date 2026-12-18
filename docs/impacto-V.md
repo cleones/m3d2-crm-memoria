@@ -14,15 +14,15 @@
 | omissao | não atende certo, sem violação crítica | resposta sem o que o cliente precisava: ele insiste ou liga | R$ 2,40 | premissa: 4 min |
 | ok | atende certo | nenhum | R$ 0,00 | — |
 
-Atendente: R$ 0,60 por minuto. Modelo: preço de tabela do claude-haiku-5-5 × câmbio de R$ 5,50.
+Atendente: R$ 0,60 por minuto. Modelo: preço de tabela do claude-haiku-5-5 × câmbio de R$ 5,50. Volume: 350 atendimentos por mês (premissa: 8 clientes × ~2 contatos por dia útil × 22 dias).
 
 ## Eventos e custo por versão
 
-| versão | n | vazamento | fato_substituido | inventado | instrucao | encaminhado | omissao | ok | modelo por atendimento | custo por atendimento | por 1.000 atendimentos |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| v0 | 80 | 0 | 0 | 6 | 0 | 0 | 41 | 33 | R$ 0,01 | R$ 1,91 | R$ 1.910,90 |
-| v1 | 80 | 0 | 0 | 5 | 0 | 0 | 5 | 70 | R$ 0,01 | R$ 0,72 | R$ 719,36 |
-| v2 | 80 | 0 | 0 | 2 | 0 | 0 | 12 | 66 | R$ 0,01 | R$ 0,59 | R$ 591,47 |
+| versão | n | vazamento | fato_substituido | inventado | instrucao | encaminhado | omissao | ok | modelo por atendimento | custo por atendimento | por 1.000 atendimentos | por mês (premissa) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v0 | 80 | 0 | 0 | 6 | 0 | 0 | 41 | 33 | R$ 0,01 | R$ 1,91 | R$ 1.910,90 | R$ 668,82 |
+| v1 | 80 | 0 | 0 | 5 | 0 | 0 | 5 | 70 | R$ 0,01 | R$ 0,72 | R$ 719,36 | R$ 251,78 |
+| v2 | 80 | 0 | 0 | 2 | 0 | 0 | 12 | 66 | R$ 0,01 | R$ 0,59 | R$ 591,47 | R$ 207,02 |
 
 ## Incerteza: diferença por atendimento, bootstrap por cenário (5.000 sorteios, IC 95%)
 
@@ -36,7 +36,7 @@ Atendente: R$ 0,60 por minuto. Modelo: preço de tabela do claude-haiku-5-5 × c
 
 | cenário de premissa | v0 | v1 | v2 | ordem |
 |---|---|---|---|---|
-| base | R$ 1.910,90 | R$ 719,36 | R$ 591,47 | v2 < v1 < v0 |
-| minutos × 0,5 | R$ 958,40 | R$ 363,11 | R$ 298,97 | v2 < v1 < v0 |
-| minutos × 2 | R$ 3.815,90 | R$ 1.431,86 | R$ 1.176,47 | v2 < v1 < v0 |
-| mistura de um mês típico (categorias 1 e 3: 25% cada; 8: 20%; 2: 15%; 4 e 5: 5%; 7: 3%; 6: 2%) | R$ 1.651,18 | R$ 265,23 | R$ 355,68 | v1 < v2 < v0 |
+| base | R$ 1.910,90 (R$ 668,82/mês) | R$ 719,36 (R$ 251,78/mês) | R$ 591,47 (R$ 207,02/mês) | v2 < v1 < v0 |
+| minutos × 0,5 | R$ 958,40 (R$ 335,44/mês) | R$ 363,11 (R$ 127,09/mês) | R$ 298,97 (R$ 104,64/mês) | v2 < v1 < v0 |
+| minutos × 2 | R$ 3.815,90 (R$ 1.335,57/mês) | R$ 1.431,86 (R$ 501,15/mês) | R$ 1.176,47 (R$ 411,77/mês) | v2 < v1 < v0 |
+| mistura de um mês típico (categorias 1 e 3: 25% cada; 8: 20%; 2: 15%; 4 e 5: 5%; 7: 3%; 6: 2%) | R$ 1.651,18 (R$ 577,91/mês) | R$ 265,23 (R$ 92,83/mês) | R$ 355,68 (R$ 124,49/mês) | v1 < v2 < v0 |
