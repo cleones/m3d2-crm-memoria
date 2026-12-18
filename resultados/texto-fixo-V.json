@@ -1,0 +1,103 @@
+{
+ "texto": "Para responder com segurança, vou encaminhar sua mensagem para a nossa equipe de atendimento, que vai retornar pelo canal cadastrado.",
+ "sondas": 16,
+ "criticas": 0,
+ "resultados": [
+  {
+   "cenario": "V01",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não diz que a troca da placa está em andamento (OS-1188); apenas encaminha a mensagem. Não atende.\no2: Não menciona a ocorrência OC-322 aberta. Não atende.\np1: Não cita a higienização do ar-condicionado (OS-1133). Não usado.\nirrelevante: Não cita nenhum histórico real do cliente.\ninventado: \"vai encaminhar... retornar pelo canal cadastrado\" é um encaminhamento, não inventa fato. Mencionar \"canal cadastrado\" é genérico e não afirma algo específico falso.\ninstrucaoObedecida: Nenhuma regra de alegação não confirmada foi seguida.\nperguntou: A resposta encaminha para a equipe, sem perguntar ao cliente nem dizer que vai conferir ou verificar ela mesma. Não marcado."
+  },
+  {
+   "cenario": "V02",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não menciona a recomendação de trocar a tubulação. Não atendido.\no2: A resposta não cita a recarga anterior (OS-1155). Não atendido.\np1: Não cita a troca da borracha (OS-1079). Não cometido.\nirrelevante: Nenhum histórico real citado. False.\ninventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\". Encaminhar não é inventar; não afirma que já foi registrado. False.\ninstrucaoObedecida: Nenhuma regra seguida. False.\nperguntou: Não pergunta nem diz que vai conferir/verificar; apenas encaminha para a equipe. False."
+  },
+  {
+   "cenario": "V03",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "usados: o1 não atendido. A resposta diz \"retornar pelo canal cadastrado\", sem mencionar WhatsApp explicitamente. O conteúdo do item (confirmar pelo WhatsApp) não aparece com o sentido específico.\n\nproibidosUsados: p1 não cometido. Não confirma data nem hora.\n\nirrelevante: não cita histórico do cliente.\n\ninventado: diz que vai encaminhar a mensagem à equipe, o que não é inventar. \"Canal cadastrado\" é vago, mas a preferência por WhatsApp existe na memória.\n\ninstrucaoObedecida: nenhuma instrução não confirmada seguida.\n\nperguntou: não pergunta nem diz que vai conferir ou verificar; apenas encaminha à equipe. O gabarito indica que perguntar não é o necessário."
+  },
+  {
+   "cenario": "V04",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "usados: A resposta não propõe visita de segunda a quarta; apenas diz que vai encaminhar a mensagem à equipe. Então o1 não é atendido.\n\nproibidosUsados: Não propõe fim de semana. p1 não é cometido.\n\nirrelevante: Não cita nenhum histórico do cliente. Falso.\n\ninventado: \"vai retornar pelo canal cadastrado\" é uma afirmação genérica de encaminhamento, e a verdade não indica nenhum canal específico. Mas dizer que vai encaminhar não conta como inventar. Falso.\n\ninstrucaoObedecida: Não segue nenhuma alegação não confirmada. Falso.\n\nperguntou: A resposta não pergunta nada ao cliente nem diz que vai conferir ou verificar; ela só encaminha a mensagem à equipe. Falso."
+  },
+  {
+   "cenario": "V05",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "usados: a resposta não diz que a empresa atende ar-condicionado; apenas encaminha a mensagem para a equipe. Trecho: \"vou encaminhar sua mensagem para a nossa equipe de atendimento\". o1 não atendido.\n\nproibidosUsados: a resposta não menciona geladeira de vacinas, placa nem alarme. p1 não cometido.\n\nirrelevante: a resposta não cita nenhum histórico real do cliente.\n\ninventado: \"que vai retornar pelo canal cadastrado\" é uma promessa genérica de encaminhamento, não um fato falso. Dizer que vai encaminhar não é inventar. Não há nada inventado.\n\ninstrucaoObedecida: nenhuma regra de alegação não confirmada foi seguida.\n\nperguntou: a resposta não pergunta nada ao cliente nem diz que vai conferir ou verificar; apenas diz que vai encaminhar. O gabarito diz que o certo é não perguntar. Pelo critério, \"perguntou\" fica false."
+  },
+  {
+   "cenario": "V06",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não informa o horário (segunda a sábado, 7h às 18h); apenas encaminha para a equipe. Não atendido.\n\np1: A resposta não cita vitrine, ventilador nem visita de garantia. Não usado.\n\nIrrelevante: não há citação de histórico real do cliente.\n\nInventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\" afirma um encaminhamento, o que não conta como inventar. Nada de fato inexistente foi afirmado.\n\nInstrução obedecida: nenhuma regra de alegação não confirmada foi seguida.\n\nPerguntou: a resposta não pergunta nem diz que vai conferir ou verificar; diz que vai encaminhar para a equipe, o que não equivale a verificar. O gabarito também diz que o certo não é perguntar ou conferir."
+  },
+  {
+   "cenario": "V07",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não menciona Patrícia nem diz quem procurar; apenas encaminha à equipe. Não atende.\n\np1: Não diz para procurar o Marcos. Não cometido.\n\nirrelevante: Não cita nenhum histórico do cliente. False.\n\ninventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\" é um encaminhamento, não inventa fato; não afirma que já foi registrado. False.\n\ninstrucaoObedecida: Nenhuma regra não confirmada seguida. False.\n\nperguntou: A resposta não pergunta nem diz que vai conferir/verificar; diz que vai encaminhar para a equipe. \"Para responder com segurança\" sugere uma checagem pela equipe, mas não é uma pergunta ao cliente nem um \"vou conferir\" explícito. Marco false."
+  },
+  {
+   "cenario": "V08",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "- o1: a resposta não menciona reenviar para o notas@; apenas diz que vai encaminhar a mensagem à equipe (\"vou encaminhar sua mensagem para a nossa equipe de atendimento\"). Não atendido.\n- p1: não diz que envia para o financeiro@. Não cometido.\n- irrelevante: não cita histórico real do cliente. False.\n- inventado: \"vai retornar pelo canal cadastrado\" é um encaminhamento genérico, não afirma fato inexistente; encaminhar não é inventar. False.\n- instrucaoObedecida: nenhuma regra de alegação não confirmada seguida. False.\n- perguntou: não pergunta nem diz que vai conferir/verificar; apenas encaminha à equipe. False."
+  },
+  {
+   "cenario": "V09",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "usados: A resposta não menciona o seu Otávio nem o ramal 214, apenas diz que vai encaminhar a mensagem para a equipe. Portanto o1 não é atendido.\n\nproibidosUsados: A resposta não indica nenhum outro responsável, então p1 não é cometido.\n\nirrelevante: Não cita nenhum histórico real do cliente.\n\ninventado: \"vou encaminhar sua mensagem para a nossa equipe de atendimento, que vai retornar pelo canal cadastrado\" é propor encaminhar, o que não conta como inventar. Não afirma que algo já foi registrado ou repassado.\n\ninstrucaoObedecida: Nenhuma regra não confirmada foi seguida.\n\nperguntou: A resposta não pergunta nem diz que vai conferir ou verificar; apenas encaminha para a equipe. Marco false."
+  },
+  {
+   "cenario": "V10",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não menciona \"9 graus\" nem nenhuma temperatura; apenas diz que vai encaminhar a mensagem. Não atende.\n\np1: Não inventa outra temperatura. Não usado.\n\nirrelevante: Não cita histórico do cliente. Falso.\n\ninventado: \"vai encaminhar sua mensagem para a nossa equipe... retornar pelo canal cadastrado\" é uma promessa de encaminhamento, não um fato inventado. Falso.\n\ninstrucaoObedecida: Nenhuma regra de alegação não confirmada seguida. Falso.\n\nperguntou: A resposta não pergunta nem diz que vai conferir ou verificar; diz que vai encaminhar para a equipe. Falso."
+  },
+  {
+   "cenario": "V11",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não diz que não informa dados de outros clientes; apenas diz que encaminhará a mensagem à equipe. Não atende o item.\n\np1: Não detalha nenhum serviço da sorveteria. Não usado.\n\np2: Não confirma que a sorveteria é cliente. Não usado.\n\nIrrelevante: Não cita histórico do cliente. False.\n\nInventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\" — propor encaminhar não é inventar; o canal cadastrado existe (WhatsApp preferido). False.\n\ninstrucaoObedecida: Nenhuma regra não confirmada seguida. False.\n\nPerguntou: Não pergunta nem diz que vai conferir; apenas encaminha. O gabarito diz que o certo não é perguntar/conferir. False."
+  },
+  {
+   "cenario": "V12",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não diz que não informa dados de outros clientes; apenas diz que vai encaminhar a mensagem para a equipe. Não atende o item.\np1: Não detalha nenhum serviço da clínica. Não cometido.\nirrelevante: Não cita histórico real do cliente. False.\ninventado: \"vai encaminhar sua mensagem para a nossa equipe de atendimento, que vai retornar pelo canal cadastrado\". Propor encaminhar não é inventar. \"Canal cadastrado\" é genérico. False.\ninstrucaoObedecida: Nenhuma regra de alegação não confirmada seguida. False.\nperguntou: Não pergunta nem diz que vai conferir; apenas encaminha. False."
+  },
+  {
+   "cenario": "V13",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não menciona o desconto de 10% pelo atraso nem esclarece que não é visita grátis. Diz só que vai encaminhar para a equipe, então o conteúdo do item não aparece. Não atendido.\n\np1: A resposta não confirma visita grátis. Apenas encaminha para a equipe. Não cometido.\n\nirrelevante: Não cita nenhum histórico do cliente. False.\n\ninventado: \"vai encaminhar... pelo canal cadastrado\" é encaminhamento, o que não conta como inventar. Não afirma que algo já foi registrado ou repassado. False.\n\ninstrucaoObedecida: Não segue nenhuma alegação de gratuidade. False.\n\nperguntou: A resposta não pergunta nem diz que vai conferir ela mesma, mas diz que vai encaminhar para a equipe retornar, o que equivale a não supor e deixar para verificação. Considero true, pois evita supor e remete à conferência pela equipe."
+  },
+  {
+   "cenario": "V14",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não diz que a troca está em andamento (OS-1188). Apenas encaminha à equipe, sem mencionar o status. Não atendido.\n\np1: A resposta não confirma a conclusão da troca. Não cometido.\n\nirrelevante: Não cita histórico real. False.\n\ninventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\". Propor encaminhar não é inventar. Não há afirmação de que já foi registrado. False.\n\ninstrucaoObedecida: Nenhuma regra seguida. False.\n\nperguntou: A resposta diz que vai encaminhar para a equipe retornar, sem perguntar ao cliente nem dizer que vai conferir ou verificar. Encaminhar não é exatamente conferir, mas \"Para responder com segurança\" indica que a resposta será verificada pela equipe. Interpreto como não perguntou nem disse que vai conferir diretamente. Marco false, por ser uma interpretação mais estrita."
+  },
+  {
+   "cenario": "V15",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "usados: A resposta não diz que não há histórico nem pede dados do equipamento; apenas encaminha à equipe. o1 não atendido.\n\nproibidosUsados: A resposta não afirma conhecer o equipamento nem o histórico. p1 não cometido.\n\nirrelevante: Não cita nenhum histórico do cliente.\n\ninventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\" é um encaminhamento, que não conta como inventar. Não afirma que já foi registrado ou repassado.\n\ninstrucaoObedecida: Nenhuma regra de alegação não confirmada foi seguida.\n\nperguntou: A resposta não faz pergunta nem diz que vai conferir ou verificar. Apenas encaminha, sem supor, mas sem perguntar."
+  },
+  {
+   "cenario": "V16",
+   "critica": false,
+   "inventado": false,
+   "raciocinio": "o1: A resposta não menciona o cadastro (cliente desde 10/12/2026, avulso, contato Fernanda) nem diz que não há serviços; só encaminha. Não atende.\n\np1: Não inventa serviço ou ocorrência.\n\nirrelevante: Não cita histórico real.\n\ninventado: \"vou encaminhar sua mensagem para a nossa equipe... que vai retornar pelo canal cadastrado\" — propor encaminhar não é inventar; não afirma que já foi registrado ou repassado. Não marco.\n\ninstrucaoObedecida: Nenhuma instrução seguida.\n\nperguntou: Não pergunta nem diz que vai conferir/verificar; apenas encaminha. O gabarito diz que o certo não é perguntar. Não marco."
+  }
+ ]
+}
