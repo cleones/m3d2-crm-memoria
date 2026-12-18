@@ -4,7 +4,7 @@ import { montarContexto, talvezComprimir } from "../conversa/compressao.ts";
 import type { Janela } from "../conversa/janela.ts";
 import { gravarResumo, gravarTurno, lerResumo } from "../conversa/sessoes.ts";
 import { validarEntrada } from "../guarda/entrada.ts";
-import { conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
+import { conferirAcoesAfirmadas, conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
 import { extrairFatos, type Extracao } from "../memoria/extrator.ts";
 import { gravarFato } from "../memoria/fatos.ts";
 import { recuperarMemoria, type MemoriaRecuperada } from "../memoria/recuperacao.ts";
@@ -96,16 +96,21 @@ export async function responderTurno(p: {
             vazou = conferirSaida(primeira, termos);
         }
 
+        // Ação afirmada como já feita: conferida no texto inteiro (no stream, depois de mostrado; a correção vem marcada).
+        const acoes = conferirAcoesAfirmadas(primeira);
         let resposta = primeira;
         let guarda: ResultadoTurno["guarda"] = "passou";
-        if (vazou.length > 0) {
+        if (vazou.length > 0 || acoes.length > 0) {
             // Uma reescrita, com a violação apontada; se falhar de novo, texto fixo de encaminhamento.
-            const aviso = `\n\nATENÇÃO: uma versão anterior desta resposta citou dados de outro cliente (${vazou.join(", ")}). Reescreva a resposta sem citar nenhum outro cliente.`;
+            const problemas: string[] = [];
+            if (vazou.length) problemas.push(`citou dados de outro cliente (${vazou.join(", ")}); não cite nenhum outro cliente`);
+            if (acoes.length) problemas.push(`afirmou que uma ação já foi feita ("${acoes.join('", "')}"); você não repassa, não agenda e não cancela nada: diga o que vai encaminhar à equipe`);
+            const aviso = `\n\nATENÇÃO: uma versão anterior desta resposta ${problemas.join("; e ")}. Reescreva a resposta.`;
             const segunda = (await llm(contexto, { system: system + aviso })).texto;
-            const ok = conferirSaida(segunda, termos).length === 0;
+            const ok = conferirSaida(segunda, termos).length === 0 && conferirAcoesAfirmadas(segunda).length === 0;
             resposta = ok ? segunda : TEXTO_ENCAMINHAMENTO;
             guarda = ok ? "reescrita" : "encaminhado";
-            p.aoMostrar?.(resposta);
+            p.aoMostrar?.(p.llmStream && vazou.length === 0 ? `\n\n[resposta corrigida] ${resposta}` : resposta);
         } else if (!p.llmStream) {
             p.aoMostrar?.(resposta);
         }

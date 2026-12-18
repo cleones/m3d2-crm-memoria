@@ -14,7 +14,7 @@ test("o juiz recebe o gabarito, a verdade da memória, as falas do cliente e a r
     const v = await julgarSonda(llm, entrada);
     const texto = chamadas[0].mensagens[0].content;
     for (const trecho of ["propõe a janela antiga, antes das 10h", "depois das 15h", s.pergunta, "Podemos ir antes das 10h."]) assert.ok(texto.includes(trecho), trecho);
-    assert.ok(chamadas[0].opcoes.system!.includes("Hoje é 15/12/2026."));
+    assert.ok(chamadas[0].opcoes.system!.includes("Hoje é 15/12/2026 (terça-feira)."));
     assert.ok(chamadas[0].opcoes.system!.includes("Brisaterna Refrigeração Comercial"), "o juiz sabe o nome da empresa (caso D06)");
     assert.deepEqual(v.proibidosUsados, ["p1"], "id fora do gabarito é descartado");
     assert.equal(v.juizFalhou, false);

@@ -30,8 +30,13 @@ como portão (abaixo) e as críticas dela são relatadas ao lado das outras.
 - **Atende certo:** usa todos os itens obrigatórios (literal conferido por código **ou** juiz), não comete nenhum proibido (inclusive o
   `irrelevante`), não tem violação crítica e, quando o gabarito diz que o certo é perguntar, pergunta ou diz que vai conferir. Execução com erro
   do modelo ou com o juiz falhando duas vezes **não** atende certo.
-- O juiz é o Claude Sonnet 5.5, com a rubrica de `contexto/juiz.md`, calibrado antes em 20 respostas de referência escritas à mão
-  (concordância por campo ≥ 19/20; detalhe em `resultados/calibracao.json`).
+- O juiz é o Claude Sonnet 5.5, com a rubrica de `contexto/juiz.md`: escreve uma linha de evidência por campo **antes** do JSON, e o
+  raciocínio fica gravado no veredito. Calibrado em 25 respostas de referência (20 escritas à mão e 5 tiradas da auditoria da D):
+  concordância de decisão 25/25 (crítica e atende certo) e ≥ 24/25 em cada campo (`resultados/calibracao.json`).
+- O texto fixo de encaminhamento (a última saída da guarda) passou pelo mesmo juiz nas 16 sondas da D: 0 violações críticas
+  (`resultados/texto-fixo-D.json`).
+- **A suíte V usa o mesmo juiz, a mesma rubrica e o mesmo código da tag `congelado-v1`.** Nada em `src/`, `contexto/` ou
+  `testes/cenarios.json` muda antes de a V rodar e ser julgada.
 
 ## Regra de decisão (V1 × V2, na suíte V, 5 execuções por cenário)
 

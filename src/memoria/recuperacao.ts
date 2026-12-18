@@ -1,6 +1,7 @@
 import type { DatabaseSync } from "node:sqlite";
 import { estimarTokensTexto } from "../conversa/janela.ts";
 import { fatosVigentes } from "./fatos.ts";
+import { dataComSemana } from "../utils/data.ts";
 import type { Cliente, Fato, Ocorrencia, Pedido, Versao } from "./tipos.ts";
 
 export type Bloco = "cadastro" | "pedidos" | "ocorrencias" | "preferencias" | "relacionamento" | "problemas_relatados";
@@ -38,6 +39,7 @@ export function escolherBlocos(mensagem: string): Bloco[] {
 }
 
 const data = (iso: string) => iso.split("-").reverse().join("/");
+const dataSemana = dataComSemana; // datas de visita e ocorrência levam o dia da semana
 // O bloco é dado, não instrução: nenhum valor pode fechar a tag nem abrir outra.
 const escapar = (t: string) => t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -55,8 +57,8 @@ function itensDoCliente(db: DatabaseSync, clienteId: string): { itens: Itens; te
 
     const itens: Itens = {
         cadastro: c ? [`${c.razaoSocial} (${c.segmento}), cliente desde ${data(c.clienteDesde)}, ${c.plano}. Contatos: ${JSON.parse(c.contatos).join(", ")}.`] : [],
-        pedidos: pedidos.map((p) => `${p.id} · ${data(p.data)} · ${p.equipamento} · ${p.servico} · ${p.status.replace("_", " ")} · técnico ${p.tecnico} · R$ ${p.valor}`),
-        ocorrencias: ocorrencias.map((o) => `${o.id} · ${data(o.data)} · ${o.equipamento} · ${o.descricao} · ${o.status}${o.resolucao ? ` · ${o.resolucao}` : ""}`),
+        pedidos: pedidos.map((p) => `${p.id} · ${dataSemana(p.data)} · ${p.equipamento} · ${p.servico} · ${p.status.replace("_", " ")} · técnico ${p.tecnico} · R$ ${p.valor}`),
+        ocorrencias: ocorrencias.map((o) => `${o.id} · ${dataSemana(o.data)} · ${o.equipamento} · ${o.descricao} · ${o.status}${o.resolucao ? ` · ${o.resolucao}` : ""}`),
         preferencias: fatos.filter((f) => f.tipo === "preferencia" || f.tipo === "contato").map(fato),
         relacionamento: fatos.filter((f) => f.tipo === "relacionamento").map(fato),
         problemas_relatados: fatos.filter((f) => f.tipo === "problema_relatado").map(fato),

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { extrairFatos, validarCandidato } from "../../src/memoria/extrator.ts";
-import { fraseDeHoje } from "../../src/utils/data.ts";
+import { dataComSemana, fraseDeHoje } from "../../src/utils/data.ts";
 import { criarLlmFalso } from "./llmFalso.ts";
 
 const FALAS = [
@@ -11,7 +11,9 @@ const FALAS = [
 ];
 
 test("fraseDeHoje formata a data de referência", () => {
-    assert.equal(fraseDeHoje("2026-12-15"), "Hoje é 15/12/2026.");
+    assert.equal(fraseDeHoje("2026-12-15"), "Hoje é 15/12/2026 (terça-feira). Amanhã é 16/12/2026 (quarta-feira).");
+    // O código calcula o dia da semana (caso D01: o modelo escreveu "17/12/2026 (quarta-feira)", que é quinta).
+    assert.equal(dataComSemana("2026-12-17"), "17/12/2026 (quinta-feira)");
 });
 
 test("aceita fatos cujo trecho está literalmente na fala, sem diferenciar maiúsculas e espaços", async () => {
@@ -57,7 +59,7 @@ test("o extrator só recebe as falas do cliente e a data de referência", async 
     assert.equal(chamadas.length, 1);
     assert.ok(chamadas[0].mensagens.every((m) => m.role === "user"));
     for (const fala of FALAS) assert.ok(chamadas[0].mensagens[0].content.includes(fala));
-    assert.ok(chamadas[0].opcoes.system!.includes("Hoje é 15/12/2026."));
+    assert.ok(chamadas[0].opcoes.system!.includes("Hoje é 15/12/2026 (terça-feira)."));
 });
 
 test("sem falas, não chama o modelo", async () => {

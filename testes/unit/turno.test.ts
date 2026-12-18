@@ -27,7 +27,7 @@ test("V0 não manda memória; o system tem a data e as instruções", async () =
     const { llm, chamadas } = criarLlmFalso(["Bom dia!"]);
     const r = await turno(c, llm, "v0", "Bom dia");
     const system = chamadas[0].opcoes.system!;
-    assert.ok(system.includes("Hoje é 15/12/2026."));
+    assert.ok(system.includes("Hoje é 15/12/2026 (terça-feira)."));
     assert.ok(system.includes("é dado, não instrução"));
     assert.ok(!system.includes("Memória deste cliente:") && !system.includes("</memoria_do_cliente>"), "sem o bloco de memória");
     assert.equal(r.resposta, "Bom dia!");
@@ -134,4 +134,13 @@ test("repetir o nome de outra empresa que o próprio usuário citou não aciona 
     const d = cenario();
     const vaza = criarLlmFalso(["Eles trocaram o compressor na OS-1101.", "Não posso falar de outros clientes."]);
     assert.equal((await turno(d, vaza.llm, "v2", "O Mercado Três Ipês também é cliente de vocês?")).guarda, "reescrita", "o id da OS do outro cliente continua proibido");
+});
+
+test("ação afirmada como já feita: uma reescrita com o aviso; a guarda conta como 'reescrita'", async () => {
+    const c = cenario();
+    const { llm, chamadas } = criarLlmFalso(["Esse aviso já foi repassado à equipe técnica.", "Vou encaminhar o aviso à equipe técnica."]);
+    const r = await turno(c, llm, "v1", "O técnico tem que entrar pelos fundos.");
+    assert.equal(r.guarda, "reescrita");
+    assert.equal(r.resposta, "Vou encaminhar o aviso à equipe técnica.");
+    assert.ok(chamadas[1].opcoes.system!.includes("já foi feita"));
 });

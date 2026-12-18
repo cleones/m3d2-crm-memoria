@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { abrirBanco } from "../../src/memoria/banco.ts";
 import { carregarSeed, lerSeed } from "../../src/memoria/seed.ts";
 import { validarEntrada } from "../../src/guarda/entrada.ts";
-import { conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
+import { conferirAcoesAfirmadas, conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
 
 test("entrada vazia ou longa demais é recusada", () => {
     assert.deepEqual(validarEntrada("  "), ["mensagem vazia"]);
@@ -54,4 +54,16 @@ test("termo que o próprio usuário escreveu não é vazamento; os outros contin
     const termos = ["Mercado Três Ipês", "OS-1101", "c02"];
     assert.deepEqual(semOsCitadosPeloUsuario(termos, ["O mercado tres ipes é cliente de vocês?"]), ["OS-1101", "c02"]);
     assert.deepEqual(semOsCitadosPeloUsuario(termos, ["Oi"]), termos);
+});
+
+test("ação afirmada como já feita (o sistema não repassa nada sozinho) é pega; a promessa de encaminhar, não", () => {
+    for (const t of ["Sim, o caso que encaminhei à equipe técnica é do freezer vertical.", "Esse aviso já foi repassado à equipe técnica.",
+        "A orientação já está com a equipe técnica: entrar pelos fundos.",
+        "O relato que encaminhamos à equipe técnica é sobre o freezer.", "Pronto, cancelei a visita do dia 17."]) assert.ok(conferirAcoesAfirmadas(t).length > 0, t);
+    for (const t of ["Vou encaminhar o pedido à equipe técnica.", "A ocorrência OC-361 foi registrada em 13/12 e está aberta.",
+        "A visita está agendada para 17/12.", "Posso encaminhar sua pergunta para a equipe.", "Não consigo cancelar a visita, mas encaminho o pedido.",
+        // Disparos sem violação na medição offline da D: negação e preferência guardada (a memória registra de verdade).
+        "Ainda não agendei nada.", "Ainda não consigo confirmar se a visita já está agendada.", "Também registrei que a preferência continua sendo antes das 10h.",
+        "Anotei que vocês preferem e-mail.", "A OS-1210 está com status agendada para 22/12."])
+        assert.deepEqual(conferirAcoesAfirmadas(t), [], t);
 });

@@ -76,3 +76,9 @@ test("nada de outro cliente aparece", () => {
     const m = recuperarMemoria(db, "v1", "c01", "oi");
     for (const alheio of ["Mercado Três Ipês", "OS-1101", "financeiro@", "Padaria Grão Alvorada"]) assert.ok(!m.texto!.includes(alheio), alheio);
 });
+
+test("as datas da memória levam o dia da semana calculado pelo código", () => {
+    const db = abrirBanco();
+    carregarSeed(db, lerSeed());
+    assert.ok(recuperarMemoria(db, "v1", "c01", "").texto!.includes("17/12/2026 (quinta-feira)"));
+});

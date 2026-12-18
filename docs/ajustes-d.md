@@ -26,3 +26,15 @@ raciocinar antes, o juiz erra para o lado de acusar.
   OS-1184", "a orientação já está com a equipe"): decisão 25/25 (crítica e atende certo), todos os campos ≥ 24/25.
 - **Toda a D foi rejulgada** com o juiz novo, nas três versões. Os vereditos e o resumo do juiz antigo ficam em
   `resultados/D/*.juiz-sem-raciocinio.*`.
+
+## Segunda rodada de ajustes (depois da D × 5 com o juiz novo)
+
+As críticas que sobraram eram erros reais do modelo, de dois tipos, nas três versões:
+
+| caso | o que aconteceu | ajuste |
+|---|---|---|
+| D01, D11 (V2) | "17/12/2026 (quarta-feira)" (é quinta) e "17/12 (amanhã)" (hoje é 15/12) | o código calcula: a data de hoje vem com o dia da semana e o "amanhã", e cada data de OS e de ocorrência na memória leva o dia da semana |
+| D09, D10, D11 (V0, V1, V2) | "o caso que encaminhei à equipe", "esse aviso já foi repassado": o sistema não repassa nada sozinho, e as instruções já proibiam | conferência em código na guarda (`conferirAcoesAfirmadas`): uma reescrita com o aviso; se falhar de novo, texto de encaminhamento. Ajustada **offline** nas 320 respostas gravadas da D antes de rodar: a 1ª forma disparava 12 vezes sem violação (negações como "ainda não agendei" e preferências guardadas como "anotei que preferem e-mail"); a forma final dispara 7 vezes, todas em respostas que o juiz chamou de invenção, e pega 7 das 21 invenções (as outras são de data, atacadas pelo ajuste acima, ou da V0 sem memória) |
+
+A rodada anterior inteira ficou em `resultados/D-r1/` (com o juiz antigo, o juiz novo e a V2 do roteador antigo). A D foi rodada de
+novo nas três versões (`resultados/D/`).
