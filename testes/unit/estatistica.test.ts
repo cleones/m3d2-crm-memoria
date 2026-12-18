@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bootstrapIC, holm, mcnemarExato } from "../../src/avaliacao/estatistica.ts";
+import { bootstrapIC, bootstrapICAgrupado, holm, mcnemarExato } from "../../src/avaliacao/estatistica.ts";
 
 const perto = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 
@@ -26,4 +26,13 @@ test("bootstrap com a mesma semente devolve o mesmo intervalo, e ele contém a m
     assert.deepEqual(a, b);
     const media = valores.reduce((s, v) => s + v, 0) / valores.length;
     assert.ok(a[0] <= media && media <= a[1], `${a} não contém ${media}`);
+});
+
+test("IC agrupado sorteia cenários inteiros: execuções repetidas do mesmo cenário não contam como independentes", () => {
+    const grupos = [[1, 1, 1, 1, 1], [0, 0, 0, 0, 0], [1, 1, 1, 1, 1], [0, 0, 0, 0, 0]];
+    const agrupado = bootstrapICAgrupado(grupos, 4000, 3);
+    const solto = bootstrapIC(grupos.flat(), 4000, 3);
+    assert.ok(agrupado[1] - agrupado[0] > solto[1] - solto[0], `agrupado ${agrupado} deveria ser mais largo que ${solto}`);
+    assert.deepEqual(bootstrapICAgrupado(grupos, 4000, 3), agrupado, "semente fixa: mesmo resultado");
+    assert.ok(agrupado[0] >= 0 && agrupado[1] <= 1);
 });

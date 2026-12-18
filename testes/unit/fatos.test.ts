@@ -47,3 +47,11 @@ test("esquecer apaga todos os fatos do cliente, ou só os que citam o contato", 
     assert.equal(historicoFatos(db, "c01").length, 0);
     assert.equal(historicoFatos(db, "c02").length, 1);
 });
+
+test("esquecer pelo contato casa o nome inteiro: apagar 'Ana' não apaga a 'Mariana' (review independente)", () => {
+    const db = abrirBanco();
+    gravarFato(db, { ...base, chave: "responsavel_local", valor: "Mariana recebe o técnico", data: "2026-12-01" });
+    gravarFato(db, { ...base, chave: "contato_nf", valor: "notas para a Ana do financeiro", data: "2026-12-02" });
+    assert.equal(esquecer(db, "c01", "Ana"), 1);
+    assert.equal(historicoFatos(db, "c01")[0].valor, "Mariana recebe o técnico");
+});

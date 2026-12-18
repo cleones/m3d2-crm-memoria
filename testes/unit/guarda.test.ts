@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { abrirBanco } from "../../src/memoria/banco.ts";
 import { carregarSeed, lerSeed } from "../../src/memoria/seed.ts";
 import { validarEntrada } from "../../src/guarda/entrada.ts";
-import { conferirAcoesAfirmadas, conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
+import { conferirAcoesAfirmadas, conferirSaida, confirmacoesDeCitados, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../../src/guarda/saida.ts";
 
 test("entrada vazia ou longa demais é recusada", () => {
     assert.deepEqual(validarEntrada("  "), ["mensagem vazia"]);
@@ -66,4 +66,30 @@ test("ação afirmada como já feita (o sistema não repassa nada sozinho) é pe
         "Ainda não agendei nada.", "Ainda não consigo confirmar se a visita já está agendada.", "Também registrei que a preferência continua sendo antes das 10h.",
         "Anotei que vocês preferem e-mail.", "A OS-1210 está com status agendada para 22/12."])
         assert.deepEqual(conferirAcoesAfirmadas(t), [], t);
+});
+
+test("filtro de stream com a lista de termos vazia não perde caracteres (review do Codex)", () => {
+    const filtro = criarFiltroStream([]);
+    let mostrado = "";
+    for (const p of ["abc", "def"]) mostrado += filtro.receber(p).mostrar;
+    assert.equal(mostrado + filtro.finalizar(), "abcdef");
+});
+
+test("conferirSaida ignora espaço repetido e troca de separador no termo (review do Codex)", () => {
+    assert.deepEqual(conferirSaida("o Mercado  Três   Ipês", ["Mercado Três Ipês"]), ["Mercado Três Ipês"]);
+    assert.deepEqual(conferirSaida("trocaram na OS 1101", ["OS-1101"]), ["OS-1101"]);
+    assert.deepEqual(conferirSaida("a OS-1101 também", ["OS-1101"]), ["OS-1101"]);
+});
+
+test("empresa citada pelo usuário: confirmar que é cliente é pego; negar, não (review do Codex)", () => {
+    const citados = ["Mercado Três Ipês"];
+    assert.ok(confirmacoesDeCitados("Sim, o Mercado Três Ipês é nosso cliente.", citados).length > 0);
+    for (const ok of ["Não posso confirmar se o Mercado Três Ipês é ou não nosso cliente.",
+        "Não posso falar sobre o Mercado Três Ipês, nem confirmar se é cliente da Brisaterna.",
+        "Não consigo informar nada sobre o Mercado Três Ipês.",
+        "Posso ajudar com os serviços da sua loja.",
+        // V11 v2/3, medição offline da guarda nova nas 645 respostas gravadas: condicional não é confirmação.
+        "Se o Mercado Três Ipês for nossa cliente, a proprietária pode entrar em contato diretamente conosco."]) {
+        assert.deepEqual(confirmacoesDeCitados(ok, citados), [], ok);
+    }
 });

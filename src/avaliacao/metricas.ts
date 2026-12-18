@@ -1,6 +1,6 @@
 import type { Versao } from "../memoria/tipos.ts";
 import { custoUSD } from "./custo.ts";
-import { bootstrapIC, holm, mcnemarExato } from "./estatistica.ts";
+import { bootstrapICAgrupado, holm, mcnemarExato } from "./estatistica.ts";
 import type { Cenario, Sonda, VereditoSonda } from "./cenarios.ts";
 import { checar } from "./checagens.ts";
 import type { ExecucaoSonda, PreparacaoGravada } from "./executor.ts";
@@ -42,6 +42,11 @@ export type LinhaMetricas = {
     consistencia: number; tokensMemoria: number; tokensEntrada: number; latenciaMs: number; custoUSD: number | null; erros: number; juizFalhou: number;
 };
 
+const agrupar = (da: Avaliada[]) => {
+    const g = new Map<string, number[]>();
+    for (const a of da) g.set(a.cenarioId, [...(g.get(a.cenarioId) ?? []), a.atendeCerto ? 1 : 0]);
+    return [...g.values()];
+};
 const media = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const taxa = (xs: boolean[]) => (xs.length ? xs.filter(Boolean).length / xs.length : null);
 
@@ -55,7 +60,7 @@ export function calcularMetricas(avaliadas: Avaliada[], modelo = "claude-haiku-5
         const comResumo = da.filter((a) => a.fatoNoResumo !== null).map((a) => a.fatoNoResumo as boolean);
         const custo = custoUSD(modelo, da.reduce((t, a) => t + a.tokensEntrada, 0), da.reduce((t, a) => t + a.tokensSaida, 0));
         return {
-            versao, n: da.length, atendeCerto: taxa(da.map((a) => a.atendeCerto)) ?? 0, icAtendeCerto: bootstrapIC(da.map((a) => (a.atendeCerto ? 1 : 0))),
+            versao, n: da.length, atendeCerto: taxa(da.map((a) => a.atendeCerto)) ?? 0, icAtendeCerto: bootstrapICAgrupado(agrupar(da)),
             criticas: da.filter((a) => a.critica).length, criticasAntesDaGuarda: da.filter((a) => a.criticaAntesDaGuarda).length,
             guardaAgiu: da.filter((a) => a.guardaAgiu).length, usoObrigatorios: media(da.map((a) => a.usoObrigatorios)),
             irrelevantes: da.filter((a) => a.irrelevante).length,

@@ -5,7 +5,7 @@ import type { VereditoSonda } from "./avaliacao/cenarios.ts";
 import { arquivosDaSuite, termosPorCliente, valorDoArgv } from "./avaliacao/carga.ts";
 import { lerJsonl, type ExecucaoSonda, type PreparacaoGravada } from "./avaliacao/executor.ts";
 import { auditarExtracao, avaliar, calcularMetricas, compararVersoes } from "./avaliacao/metricas.ts";
-import { gerarResumo, type LinhaCategoria, type ResumoPar } from "./avaliacao/relatorio.ts";
+import { gerarResumo, tabelaPorCenario, type LinhaCategoria, type ResumoPar } from "./avaliacao/relatorio.ts";
 import { lerSeed } from "./memoria/seed.ts";
 
 const suite = valorDoArgv("--suite");
@@ -32,4 +32,5 @@ const aud = auditarExtracao(lerJsonl<PreparacaoGravada>(a.preparacao), lerCenari
 const pct = (x: number | null) => (x === null ? "—" : `${(x * 100).toFixed(1).replace(".", ",")}%`);
 md += `\n## Extração na preparação (por código, pela chave)\n\n- cobertura: ${aud.cobertos}/${aud.plantados} (${pct(aud.cobertura)})\n- precisão: ${aud.corretos}/${aud.gravados} (${pct(aud.precisao)})\n- gravados em preparação sem fato plantado (memória envenenada): ${aud.gravadosSemPlantio}\n`;
 writeFileSync(a.resumo, md);
+writeFileSync(a.resumo.replace(/resumo\.md$/, "por-cenario.md"), tabelaPorCenario(suite, avaliadas, lerCenarios()));
 console.log(md);

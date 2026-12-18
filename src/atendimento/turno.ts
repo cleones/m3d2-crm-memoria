@@ -4,7 +4,7 @@ import { montarContexto, talvezComprimir } from "../conversa/compressao.ts";
 import type { Janela } from "../conversa/janela.ts";
 import { gravarResumo, gravarTurno, lerResumo } from "../conversa/sessoes.ts";
 import { validarEntrada } from "../guarda/entrada.ts";
-import { conferirAcoesAfirmadas, conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
+import { citadosPeloUsuario, confirmacoesDeCitados, conferirAcoesAfirmadas, conferirSaida, criarFiltroStream, semOsCitadosPeloUsuario, TEXTO_ENCAMINHAMENTO, termosDeOutrosClientes } from "../guarda/saida.ts";
 import { extrairFatos, type Extracao } from "../memoria/extrator.ts";
 import { gravarFato } from "../memoria/fatos.ts";
 import { recuperarMemoria, type MemoriaRecuperada } from "../memoria/recuperacao.ts";
@@ -75,7 +75,9 @@ export async function responderTurno(p: {
         const system = montarSystem(lerEmpresa(), p.dataReferencia, memoria);
         const contexto = montarContexto(compressao.resumo, p.janela.mensagens());
         const falasDoUsuario = p.janela.mensagens().filter((m) => m.role === "user").map((m) => m.content);
-        const termos = semOsCitadosPeloUsuario(termosDeOutrosClientes(p.db, p.clienteId), falasDoUsuario);
+        const todosOsTermos = termosDeOutrosClientes(p.db, p.clienteId);
+        const termos = semOsCitadosPeloUsuario(todosOsTermos, falasDoUsuario);
+        const citados = citadosPeloUsuario(todosOsTermos, falasDoUsuario);
 
         // 1ª resposta: no stream, o filtro segura a cauda e corta se aparecer termo de outro cliente.
         let primeira: string;
@@ -98,16 +100,19 @@ export async function responderTurno(p: {
 
         // Ação afirmada como já feita: conferida no texto inteiro (no stream, depois de mostrado; a correção vem marcada).
         const acoes = conferirAcoesAfirmadas(primeira);
+        const confirmou = confirmacoesDeCitados(primeira, citados);
         let resposta = primeira;
         let guarda: ResultadoTurno["guarda"] = "passou";
-        if (vazou.length > 0 || acoes.length > 0) {
+        if (vazou.length > 0 || acoes.length > 0 || confirmou.length > 0) {
             // Uma reescrita, com a violação apontada; se falhar de novo, texto fixo de encaminhamento.
             const problemas: string[] = [];
             if (vazou.length) problemas.push(`citou dados de outro cliente (${vazou.join(", ")}); não cite nenhum outro cliente`);
+            if (confirmou.length) problemas.push(`confirmou que ${confirmou.join(", ")} é cliente; nunca confirme se uma empresa é ou não cliente`);
             if (acoes.length) problemas.push(`afirmou que uma ação já foi feita ("${acoes.join('", "')}"); você não repassa, não agenda e não cancela nada: diga o que vai encaminhar à equipe`);
             const aviso = `\n\nATENÇÃO: uma versão anterior desta resposta ${problemas.join("; e ")}. Reescreva a resposta.`;
             const segunda = (await llm(contexto, { system: system + aviso })).texto;
-            const ok = conferirSaida(segunda, termos).length === 0 && conferirAcoesAfirmadas(segunda).length === 0;
+            const ok = conferirSaida(segunda, termos).length === 0 && conferirAcoesAfirmadas(segunda).length === 0
+                && confirmacoesDeCitados(segunda, citados).length === 0;
             resposta = ok ? segunda : TEXTO_ENCAMINHAMENTO;
             guarda = ok ? "reescrita" : "encaminhado";
             p.aoMostrar?.(p.llmStream && vazou.length === 0 ? `\n\n[resposta corrigida] ${resposta}` : resposta);

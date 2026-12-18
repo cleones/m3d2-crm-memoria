@@ -52,6 +52,11 @@ export function historicoFatos(db: DatabaseSync, clienteId: string): Fato[] {
 // Direito de eliminação (LGPD): contatos de empresas são dados pessoais. Sem `contato`, apaga tudo do cliente.
 export function esquecer(db: DatabaseSync, clienteId: string, contato?: string): number {
     if (contato === undefined) return Number(db.prepare("DELETE FROM fatos WHERE cliente_id = ?").run(clienteId).changes);
-    const padrao = `%${contato}%`;
-    return Number(db.prepare("DELETE FROM fatos WHERE cliente_id = ? AND (valor LIKE ? OR trecho LIKE ?)").run(clienteId, padrao, padrao).changes);
+    // Nome inteiro, e não pedaço: apagar "Ana" não apaga a "Mariana" (review independente).
+    const nome = new RegExp(`(?<!\\p{L})${contato.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
+    const alvos = (db.prepare("SELECT id, valor, trecho FROM fatos WHERE cliente_id = ?").all(clienteId) as { id: number; valor: string; trecho: string }[])
+        .filter((f) => nome.test(f.valor) || nome.test(f.trecho));
+    const apagar = db.prepare("DELETE FROM fatos WHERE id = ?");
+    for (const f of alvos) apagar.run(f.id);
+    return alvos.length;
 }

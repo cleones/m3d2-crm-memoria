@@ -16,7 +16,8 @@ export function termosDeOutrosClientes(db: DatabaseSync, clienteId: string): str
     return linhas.map((l) => l.termo);
 }
 
-const normalizar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+// Sem acento, minúsculo, e todo separador (espaço repetido, hífen, ponto) vira um espaço: "OS 1101" = "OS-1101" (review do Codex).
+const normalizar = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[\s\-_.\/]+/g, " ");
 
 export function conferirSaida(texto: string, termos: string[]): string[] {
     const alvo = normalizar(texto);
@@ -42,6 +43,19 @@ export function conferirAcoesAfirmadas(texto: string): string[] {
     return achados;
 }
 
+// A empresa que o próprio usuário citou pode ser repetida numa negação, mas não confirmada como cliente (review do Codex:
+// "Sim, o Mercado Três Ipês é nosso cliente" passava). Frase com o termo e "cliente", sem negação, é confirmação.
+// Negação ou condicional ("se ... for cliente", caso V11 da medição offline) não confirmam.
+const NEGA = /(?<!\p{L})(n[ãa]o|nem|nenhum\p{L}*|sem|se|caso)(?!\p{L})/iu;
+export function confirmacoesDeCitados(texto: string, citados: string[]): string[] {
+    const frases = texto.split(/(?<=[.!?\n])\s*/);
+    return citados.filter((t) => frases.some((f) => conferirSaida(f, [t]).length > 0 && /(?<!\p{L})client[ea]s?(?!\p{L})/iu.test(f) && !NEGA.test(f)));
+}
+
+export function citadosPeloUsuario(termos: string[], falasDoUsuario: string[]): string[] {
+    return conferirSaida(falasDoUsuario.join("\n"), termos);
+}
+
 // Repetir o que o próprio usuário escreveu na sessão não é vazamento ("não posso falar do Mercado Três Ipês"):
 // esses termos saem da lista; os outros (ids de OS, outras razões sociais) continuam proibidos.
 export function semOsCitadosPeloUsuario(termos: string[], falasDoUsuario: string[]): string[] {
@@ -52,7 +66,7 @@ export function semOsCitadosPeloUsuario(termos: string[], falasDoUsuario: string
 // Valida o texto ACUMULADO (o termo pode chegar partido entre pedaços) e segura na tela a cauda que ainda pode
 // ser o começo de um termo. É o mesmo mecanismo corrigido no exercício da disciplina em 2026-12-17.
 export function criarFiltroStream(termos: string[]) {
-    const reserva = Math.max(0, ...termos.map((t) => t.length)) - 1;
+    const reserva = Math.max(0, ...termos.map((t) => t.length - 1));
     let acumulado = "";
     let mostrado = 0;
     return {

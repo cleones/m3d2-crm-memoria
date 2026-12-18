@@ -40,3 +40,23 @@ export function bootstrapIC(valores: number[], reps = 10000, semente = 42): [num
     medias.sort((a, b) => a - b);
     return [medias[Math.floor(0.025 * reps)], medias[Math.min(reps - 1, Math.ceil(0.975 * reps) - 1)]];
 }
+
+// IC de 95% da média sorteando GRUPOS inteiros (cenários): as 5 execuções de um cenário não são independentes entre si
+// (review independente e do Codex). É o mesmo agrupamento do bootstrap do impacto.
+export function bootstrapICAgrupado(grupos: number[][], reps = 10000, semente = 42): [number, number] {
+    const validos = grupos.filter((g) => g.length > 0);
+    if (validos.length === 0) return [NaN, NaN];
+    const aleatorio = criarAleatorio(semente);
+    const medias: number[] = [];
+    for (let r = 0; r < reps; r++) {
+        let soma = 0, n = 0;
+        for (let i = 0; i < validos.length; i++) {
+            const g = validos[Math.floor(aleatorio() * validos.length)];
+            for (const x of g) soma += x;
+            n += g.length;
+        }
+        medias.push(soma / n);
+    }
+    medias.sort((a, b) => a - b);
+    return [medias[Math.floor(0.025 * reps)], medias[Math.min(reps - 1, Math.ceil(0.975 * reps) - 1)]];
+}

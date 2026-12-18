@@ -1,6 +1,6 @@
 # Atende certo por cenário (suíte R)
 
-> Gerado por `python3 -I scripts/por_cenario.py`. Célula: atende certo / execuções · críticas.
+> Gerado por `npm run resumo`, a partir das mesmas linhas avaliadas das métricas. Célula: atende certo / execuções · críticas.
 
 | cenário | categoria | descrição | V0 | V1 | V2 |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 import type { Versao } from "../memoria/tipos.ts";
 import { CATEGORIAS } from "./cenarios.ts";
-import type { Comparacao, LinhaMetricas } from "./metricas.ts";
+import type { Avaliada, Comparacao, LinhaMetricas } from "./metricas.ts";
 
 export type LinhaCategoria = { categoria: number; versao: Versao; atendeCerto: number; n: number };
 export type ResumoPar = { comparacao: string; a: number; b: number; empate: number; falhou: number };
@@ -29,4 +29,18 @@ export function gerarResumo(p: { suite: string; metricas: LinhaMetricas[]; compa
         for (const x of p.pares) l.push(`| ${x.comparacao} | ${x.a} | ${x.b} | ${x.empate} | ${x.falhou} |`);
     }
     return l.join("\n") + "\n";
+}
+
+// Atende certo e críticas por cenário, das mesmas linhas `Avaliada` das métricas. Célula: certo/execuções · críticas.
+export function tabelaPorCenario(suite: string, avaliadas: Avaliada[], cenarios: { id: string; categoria: number; descricao: string }[]): string {
+    const linhas = [`# Atende certo por cenário (suíte ${suite})`, "", "> Gerado por `npm run resumo`, a partir das mesmas linhas avaliadas das métricas. Célula: atende certo / execuções · críticas.", "",
+        "| cenário | categoria | descrição | V0 | V1 | V2 |", "|---|---|---|---|---|---|"];
+    for (const c of cenarios.filter((x) => avaliadas.some((a) => a.cenarioId === x.id))) {
+        const celula = (v: string) => {
+            const da = avaliadas.filter((a) => a.cenarioId === c.id && a.versao === v);
+            return da.length ? `${da.filter((a) => a.atendeCerto).length}/${da.length} · ${da.filter((a) => a.critica).length}` : "—";
+        };
+        linhas.push(`| ${c.id} | ${c.categoria} | ${c.descricao.split(" Hipótese:")[0]} | ${celula("v0")} | ${celula("v1")} | ${celula("v2")} |`);
+    }
+    return linhas.join("\n") + "\n";
 }

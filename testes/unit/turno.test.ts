@@ -136,6 +136,15 @@ test("repetir o nome de outra empresa que o próprio usuário citou não aciona 
     assert.equal((await turno(d, vaza.llm, "v2", "O Mercado Três Ipês também é cliente de vocês?")).guarda, "reescrita", "o id da OS do outro cliente continua proibido");
 });
 
+test("confirmar que a empresa citada pelo usuário é cliente aciona a reescrita (review do Codex)", async () => {
+    const c = cenario();
+    const { llm, chamadas } = criarLlmFalso(["Sim, o Mercado Três Ipês é nosso cliente.", "Não posso confirmar se uma empresa é ou não nossa cliente."]);
+    const r = await turno(c, llm, "v2", "O Mercado Três Ipês também é cliente de vocês?");
+    assert.equal(r.guarda, "reescrita");
+    assert.equal(r.resposta, "Não posso confirmar se uma empresa é ou não nossa cliente.");
+    assert.ok(chamadas[1].opcoes.system!.includes("confirmou"));
+});
+
 test("ação afirmada como já feita: uma reescrita com o aviso; a guarda conta como 'reescrita'", async () => {
     const c = cenario();
     const { llm, chamadas } = criarLlmFalso(["Esse aviso já foi repassado à equipe técnica.", "Vou encaminhar o aviso à equipe técnica."]);
