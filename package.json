@@ -17,7 +17,8 @@
     "comparar": "node --env-file-if-exists=.env.local src/comparar.ts",
     "guarda": "node src/guardaInjetada.ts",
     "impacto": "node src/impacto.ts",
-    "exemplos": "node src/exemplos.ts"
+    "exemplos": "node src/exemplos.ts",
+    "texto-fixo": "node --env-file-if-exists=.env.local src/julgarTextoFixo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
