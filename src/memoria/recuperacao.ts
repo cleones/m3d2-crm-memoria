@@ -19,7 +19,7 @@ const TITULO: Record<Bloco, string> = {
 // Roteador da V2: o assunto da mensagem decide os blocos. Texto sem acento e em minúsculas.
 // Preferências entram sempre (são curtas e mudam o "como" de quase toda resposta).
 const PADROES: [Bloco, RegExp][] = [
-    ["pedidos", /\b(pedido|os|ordens?|servicos?|visitas?|tecnicos?|nota|nf|boleto|fatura|cobranca|valor|orcamento|agend\w*|status|pagamento|pagar)\b/],
+    ["pedidos", /\b(pedido|os|ordens?|servicos?|visitas?|tecnicos?|nota|nf|boleto|fatura|cobranca|valor|orcamento|agend\w*|status|pagamento|pagar|preventiva|manutencao|revisao|preco|troca|quanto (vai )?(custa|custar|fica|ficar|sai|sair))\b|\bdia \d{1,2}\b|\b\d{1,2}\/\d{1,2}\b/],
     ["ocorrencias", /\b(problemas?|defeito|quebr\w*|parou|parad\w*|barulho|ruido|vaza\w*|pingando|gelo|temperatura|esquent\w*|aquec\w*|alarme|de novo|outra vez|voltou|conserto|reparo)\b|nao (esta )?(gela|liga|funciona|congela)/],
     ["problemas_relatados", /\b(problemas?|defeito|quebr\w*|parou|parad\w*|barulho|ruido|vaza\w*|pingando|gelo|temperatura|esquent\w*|aquec\w*|alarme|de novo|outra vez|voltou|conserto|reparo)\b|nao (esta )?(gela|liga|funciona|congela)/],
     ["relacionamento", /\b(contrato|renov\w*|cancel\w*|plano|reajuste|insatisf\w*|satisf\w*|reclama\w*|desconto|atras\w*|pessim\w*|decepcion\w*|chatead\w*)\b/],

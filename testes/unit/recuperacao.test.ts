@@ -39,6 +39,10 @@ test("o roteador da V2 escolhe os blocos pelo assunto", () => {
     assert.ok(escolherBlocos("Quero cancelar o contrato, estou insatisfeita").includes("relacionamento"));
     // A visita marcada para um problema fica nas ordens de serviço: relato de problema traz os pedidos (caso D02 da suíte D).
     assert.ok(escolherBlocos("A vitrine de sorvetes voltou a esquentar no fim da tarde. Vocês já estão sabendo?").includes("pedidos"));
+    // Vocabulário de serviço que faltava (casos D08 e D14): preventiva, data, preço, troca.
+    for (const m of ["Como vocês vão me confirmar a preventiva da câmara fria do dia 22?", "Quanto vai ficar a troca da tubulação?",
+        "A manutenção de 22/12 está de pé?", "Qual o preço da revisão?"]) assert.ok(escolherBlocos(m).includes("pedidos"), m);
+    assert.deepEqual(escolherBlocos("Vocês atendem aos domingos?"), ["preferencias"], "pergunta geral continua sem histórico");
 });
 
 test("V2 respeita o teto de tokens cortando os itens mais antigos, e nunca as preferências", () => {
