@@ -91,8 +91,10 @@ Registrado antes de rodar a V, para que a comparação D → V fique visível (`
 | versão | atende certo | críticas | uso dos obrigatórios | tokens de memória |
 |---|---|---|---|---|
 | V0 | 47,5% | 5 | 52,5% | 0 |
-| V1 | 93,8% | 2 | 98,1% | 315 |
-| V2 | 93,8% | 3 | 99,4% | 4963 |
+| V1 | 93,8% | 2 | 98,1% | 335 |
+| V2 | 93,8% | 3 | 99,4% | 231 |
+
+> **Correção de transcrição (2026-12-18, depois da V):** na versão congelada desta tabela, a coluna de tokens tinha 315 (V1, valor da rodada anterior) e 4963 (V2, que são os tokens **de entrada**, coluna vizinha). Os valores certos de `resultados/D/resumo.md` são 335 e 231. Nada da regra nem das hipóteses dependia desses números.
 
 Na D, a V1 e a V2 empatam em atende certo (McNemar sem diferença) e a V2 tem uma crítica a mais. Pela regra acima, a D sozinha
 escolheria a V1 (critério 1). As críticas restantes são de três tipos, todas lidas: data relativa errada ("17/12, amanhã"), "o chamado

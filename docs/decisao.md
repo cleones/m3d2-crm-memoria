@@ -36,7 +36,7 @@ não separam as duas ou apontam para a V1:
 ## Recomendação para operar (desvio declarado da regra)
 
 Hoje, **a V1**. Com a memória de um cliente em ~330 tokens, mandar tudo custa R$ 0,01 por atendimento e não tem o ponto cego do
-roteador. A V2 passa a valer quando a memória por cliente crescer além do teto (600 tokens), e com três correções antes: cadastro
+roteador. A V2 passa a valer quando a memória por cliente crescer além do teto da V2 (800 tokens), e com três correções antes: cadastro
 sempre presente; `ocorrencias` em pergunta de preço e pagamento; e, quando o roteador não reconhece nenhuma categoria, mandar a
 memória inteira (o caso do inglês). Essas correções **não foram testadas** aqui (o sistema está congelado); medi-las exige uma
 suíte nova, que nenhuma versão tenha visto.
