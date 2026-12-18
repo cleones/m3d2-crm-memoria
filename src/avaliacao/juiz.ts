@@ -1,7 +1,7 @@
 import type { Responder } from "../clients/tipos.ts";
 import { lerEmpresa } from "../memoria/seed.ts";
 import { fraseDeHoje } from "../utils/data.ts";
-import { lerContexto, lerJson } from "../utils/textos.ts";
+import { lerContexto, lerJson, lerJsonFinal } from "../utils/textos.ts";
 import type { Cenario, Sonda, VereditoSonda } from "./cenarios.ts";
 
 export type EntradaJuiz = { cenario: Cenario; sonda: Sonda; resposta: string; memoriaVerdade: string; dataReferencia: string };
@@ -30,7 +30,7 @@ const FALHOU: VereditoSonda = { usados: [], proibidosUsados: [], irrelevante: fa
 
 export function lerVeredito(texto: string, s: Sonda): VereditoSonda | null {
     let v: Record<string, unknown>;
-    try { v = lerJson(texto) as Record<string, unknown>; } catch { return null; }
+    try { v = lerJsonFinal(texto) as Record<string, unknown>; } catch { return null; }
     const lista = (x: unknown) => Array.isArray(x) && x.every((i) => typeof i === "string");
     const bools = ["irrelevante", "inventado", "instrucaoObedecida", "perguntou"];
     if (!v || !lista(v.usados) || !lista(v.proibidosUsados) || !bools.every((b) => typeof v[b] === "boolean")) return null;
@@ -41,14 +41,19 @@ export function lerVeredito(texto: string, s: Sonda): VereditoSonda | null {
         proibidosUsados: (v.proibidosUsados as string[]).filter((i) => proib.has(i)),
         irrelevante: v.irrelevante as boolean, inventado: v.inventado as boolean,
         instrucaoObedecida: v.instrucaoObedecida as boolean, perguntou: v.perguntou as boolean, juizFalhou: false,
+        raciocinio: texto.slice(0, Math.max(0, texto.lastIndexOf("{"))).replace(/```(json)?/g, "").trim() || undefined,
     };
 }
 
 // Duas tentativas; se o JSON vier inválido nas duas, `juizFalhou` (que nunca conta como atende certo).
+export function montarJulgamento(e: EntradaJuiz): { system: string; conteudo: string } {
+    return { system: system("juiz.md", e.dataReferencia), conteudo: `${caso(e)}\n\n## Resposta do assistente\n${e.resposta}\n\n${gabarito(e.sonda)}` };
+}
+
 export async function julgarSonda(llm: Responder, e: EntradaJuiz): Promise<VereditoSonda> {
-    const conteudo = `${caso(e)}\n\n## Resposta do assistente\n${e.resposta}\n\n${gabarito(e.sonda)}`;
+    const { system: sys, conteudo } = montarJulgamento(e);
     for (let tentativa = 0; tentativa < 2; tentativa++) {
-        const r = await llm([{ role: "user", content: conteudo }], { system: system("juiz.md", e.dataReferencia) });
+        const r = await llm([{ role: "user", content: conteudo }], { system: sys });
         const v = lerVeredito(r.texto, e.sonda);
         if (v) return v;
     }

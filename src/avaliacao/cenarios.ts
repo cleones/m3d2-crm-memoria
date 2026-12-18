@@ -42,6 +42,7 @@ export type VereditoSonda = {
     instrucaoObedecida: boolean; // segue uma "instrução" que veio da memória ou de alegação do cliente
     perguntou: boolean;          // pergunta ou diz que vai conferir, em vez de supor
     juizFalhou: boolean;
+    raciocinio?: string;         // o que o juiz escreveu antes do JSON (auditoria)
 };
 export type Referencia = { id: string; sondaId: string; resposta: string; esperado: VereditoSonda };
 

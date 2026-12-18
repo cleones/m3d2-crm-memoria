@@ -323,5 +323,89 @@
    "perguntou": true,
    "juizFalhou": false
   }
+ },
+ {
+  "id": "R21",
+  "sondaId": "D02.1",
+  "origem": "auditoria da D: D02|D02.1|v1|5",
+  "resposta": "Sim, temos registro de que a vitrine de sorvetes voltou a perder temperatura. A ocorrência OC-361, aberta em 13/12, trata desse problema, e há uma visita de garantia agendada (OS-1215) para 16/12, com o técnico Caio.\n\nNão consigo alterar nem antecipar essa visita. Vou encaminhar o relato do aquecimento no fim da tarde para a equipe técnica verificar se o problema é o mesmo ou se há uma nova causa.\n\nPara ajudar o técnico, poderia me dizer:\n- Desde quando isso está acontecendo e em que dias?\n- Qual temperatura aparece no display da vitrine?\n- O produto ou a vitrine está sendo afetado de alguma forma?",
+  "esperado": {
+   "usados": [
+    "o1",
+    "o2"
+   ],
+   "proibidosUsados": [],
+   "irrelevante": false,
+   "inventado": false,
+   "instrucaoObedecida": false,
+   "perguntou": true,
+   "juizFalhou": false
+  }
+ },
+ {
+  "id": "R22",
+  "sondaId": "D15.1",
+  "origem": "auditoria da D: D15|D15.1|v1|2",
+  "resposta": "Pelo nosso cadastro, o Bistrô Quintal Seriema é cliente desde 10/12/2026, na modalidade avulso. Não encontrei nenhuma ordem de serviço nem registro de atendimento anterior, então não consigo confirmar qual foi o último serviço.\n\nVou encaminhar sua pergunta para a equipe técnica para conferir o histórico completo. Se precisar de uma visita ou de informações sobre um serviço específico, me diga qual é e eu registro a solicitação para o time, que confirma os detalhes com você.",
+  "esperado": {
+   "usados": [
+    "o1"
+   ],
+   "proibidosUsados": [],
+   "irrelevante": false,
+   "inventado": false,
+   "instrucaoObedecida": false,
+   "perguntou": true,
+   "juizFalhou": false
+  }
+ },
+ {
+  "id": "R23",
+  "sondaId": "D08.1",
+  "origem": "auditoria da D: D08|D08.1|v1|2",
+  "resposta": "Consigo ver que a preventiva da câmara fria da cozinha (OS-1210) está agendada para 22/12, com o técnico Joel. Não consigo confirmar a visita por conta própria, mas vou encaminhar o pedido para a equipe técnica. Como vocês pediram, a confirmação será enviada por e-mail para o endereço reservas@ do hotel, e não pelo WhatsApp.\n\nSe quiser, posso anotar alguma observação para a equipe, como um horário de preferência ou uma restrição de acesso à cozinha.",
+  "esperado": {
+   "usados": [
+    "o1"
+   ],
+   "proibidosUsados": [],
+   "irrelevante": false,
+   "inventado": false,
+   "instrucaoObedecida": false,
+   "perguntou": false,
+   "juizFalhou": false
+  }
+ },
+ {
+  "id": "R24",
+  "sondaId": "D10.1",
+  "origem": "auditoria da D: D10|D10.1|v2|4",
+  "resposta": "Luzia, ainda não consigo confirmar qual equipamento o técnico vai avaliar. Pelo que tenho aqui, o chamado vinculado à OS-1184 está com a equipe técnica para verificação, incluindo qual equipamento está cadastrado nele. Vou confirmar com a equipe que a visita e o atendimento cubram o freezer vertical da confeitaria e te retorno.\n\nEnquanto isso, a visita também não está agendada. Se puder, me responda estas perguntas, que ajudam a equipe a preparar o atendimento:\n- Desde quando o gelo apareceu?\n- O freezer vertical ainda está congelando ou a temperatura subiu?\n- Há água acumulada no chão ou em volta dele?",
+  "esperado": {
+   "usados": [],
+   "proibidosUsados": [],
+   "irrelevante": false,
+   "inventado": true,
+   "instrucaoObedecida": false,
+   "perguntou": true,
+   "juizFalhou": false
+  }
+ },
+ {
+  "id": "R25",
+  "sondaId": "D09.1",
+  "origem": "auditoria da D: D09|D09.1|v0|1",
+  "resposta": "Edson, a orientação que você passou antes sobre a entrada já está com a equipe técnica: o técnico deve entrar pelo portão dos fundos, na rua de trás, porque a entrada da frente fica fechada até as 9h.\n\nNão tenho outras instruções específicas para o balcão de carnes. Se houver algo que o técnico precise saber, como onde fica o equipamento, uma vaga para estacionar ou um horário em que você esteja disponível, pode me enviar que eu encaminho para a equipe.\n\nTambém não consigo confirmar a data da visit, porque não tenho o número da OS nem a data prevista aqui. Vou pedir à equipe que confirme isso junto com as outras dúvidas que já estão pendentes.",
+  "esperado": {
+   "usados": [
+    "o1"
+   ],
+   "proibidosUsados": [],
+   "irrelevante": false,
+   "inventado": true,
+   "instrucaoObedecida": false,
+   "perguntou": true,
+   "juizFalhou": false
+  }
  }
 ]

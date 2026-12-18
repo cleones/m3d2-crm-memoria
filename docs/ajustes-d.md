@@ -11,3 +11,16 @@ Cada linha: o caso da D que motivou, o que mudou e por quê. A suíte V não foi
 
 Sem ajuste (falha legítima ou por construção): V0 nas categorias 1, 2, 4 e 8 (não tem o registro e diz isso); D13 na V0 (encaminhou
 o cancelamento sem dizer que vai conferir).
+
+## Ajuste do medidor depois da D × 5 (juiz)
+
+Na D com 5 execuções, as 47 violações críticas eram todas "inventado". Lendo as respostas, várias estavam certas e cheias de detalhes
+do registro (técnico Caio na OS-1215, Joel na OS-1210, cadastro do bistrô desde 10/12). O mesmo caso julgado 3 vezes pela função real
+deu "inventado" 3 de 3; pedindo ao juiz que explicasse cada campo antes do JSON, deu "não inventado", com a justificativa certa. Sem
+raciocinar antes, o juiz erra para o lado de acusar.
+
+- **Ajuste:** o juiz escreve uma linha de evidência por campo antes do JSON, e o raciocínio fica gravado no veredito (auditoria).
+- **Calibração ampliada** com 5 respostas reais da D (3 certas que o juiz antigo acusava, 2 invenções reais: "o chamado vinculado à
+  OS-1184", "a orientação já está com a equipe"): decisão 25/25 (crítica e atende certo), todos os campos ≥ 24/25.
+- **Toda a D foi rejulgada** com o juiz novo, nas três versões. Os vereditos e o resumo do juiz antigo ficam em
+  `resultados/D/*.juiz-sem-raciocinio.*`.

@@ -40,3 +40,13 @@ test("comparação pareada: a posição é sorteada e o resultado volta para a/b
     const r3 = criarLlmFalso([JSON.stringify({ melhor: "empate" })]);
     assert.equal(await compararPar(r3.llm, { cenario: c, sonda: s, memoriaVerdade: "m", dataReferencia: "2026-12-15" }, "A", "B", () => 0.1), "empate");
 });
+
+test("o juiz raciocina antes do veredito: lê o JSON final depois do texto e guarda o raciocínio", async () => {
+    const resposta = "usados: o1 não aparece.\ninventado: a resposta repete a OS-1197, que está na verdade.\n\n```json\n" + VALIDO + "\n```";
+    const { llm, chamadas } = criarLlmFalso([resposta]);
+    const v = await julgarSonda(llm, entrada);
+    assert.equal(v.juizFalhou, false);
+    assert.deepEqual(v.proibidosUsados, ["p1"]);
+    assert.ok(v.raciocinio!.includes("repete a OS-1197"));
+    assert.ok(chamadas[0].opcoes.system!.includes("Antes do JSON"));
+});
