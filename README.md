@@ -13,6 +13,48 @@ guarda de saída. Muda só a **memória do cliente** que vai ao modelo:
 - **V2:** memória seletiva. Um roteador em código escolhe os blocos pela mensagem, com teto de 800 tokens. O teto nunca chegou a
   cortar nada: a maior memória medida teve 485 tokens. Na prática, a V2 testada é o roteador.
 
+## Em 1 minuto
+
+**Recomendação: operar a V1 (memória inteira).** A regra que escrevi antes de medir escolhe a V2 (memória seletiva), por ter
+menos violações críticas: 2 contra 5, em 80 respostas. Recomendo a V1 como desvio declarado. A diferença são 3 respostas em 80,
+e na suíte de desenvolvimento tinha sido o contrário. Das medidas que a regra não olha, as três mais próximas do uso real
+(juiz às cegas, casos inesperados e mistura de um mês típico) apontam para a V1. O custo na própria suíte de validação favorece a
+V2 (R$ 207,02 × R$ 251,78 por mês), mas sem significância.
+
+**O trade-off entre memória seletiva e memória inteira:**
+
+| | V1, memória inteira | V2, memória seletiva |
+|---|---|---|
+| o que ganha | o modelo sempre tem o dado e ignora o que não serve (perguntas gerais: 100,0%) | 32% menos memória por mensagem (225 × 330 tokens); menos críticas (2 × 5); sessão longa melhor (80,0% × 50,0%) |
+| o que sacrifica | mais tokens a cada mensagem; fica cara quando a memória de um cliente passar do teto | quando o roteador não reconhece a pergunta, a resposta sai sem o dado: inglês 0/5, "o que vocês guardam sobre mim?" 3/5, cliente novo 70,0% |
+| medidas fora da regra | juiz às cegas: preferida em 48 pares × 25; casos inesperados 94,3%; mês típico R$ 92,83 | casos inesperados 74,3%; mês típico R$ 124,49 |
+
+**Onde a memória melhora a resposta** (V07). Numa conversa anterior, o contato avisou que o responsável agora é a Patrícia.
+
+> **Cliente:** Quando o Joel chegar para a visita do dia 17, ele deve procurar quem?
+>
+> **Sem memória (V0):** "Não tenho essa informação aqui. [...] Se você tiver o nome da empresa ou o número da ordem de serviço, me passe"
+>
+> **Com memória (V2):** "o responsável local é a **Patrícia** [...] a visita de 17/12 (OS-1197)"
+
+Na suíte de validação (80 respostas por versão), atende certo vai de 41,3% sem memória para 87,5% (V1) e 82,5% (V2).
+
+**Onde a memória fica contida de propósito** (V05). A pergunta é geral, e o histórico do cliente é ruído.
+
+> **Cliente:** Vocês fazem manutenção de ar-condicionado split também, ou só refrigeração?
+>
+> **V1**, com 316 tokens de histórico no contexto (inclusive a geladeira de vacinas): "Sim, fazemos manutenção de ar-condicionado, incluindo split [...]", sem citar nada do histórico.
+
+Nas perguntas gerais, as três versões acertaram 100,0%, e o juiz achou 0 respostas com histórico irrelevante entre 240. A V2
+contém também na entrada: nessa pergunta, o roteador mandou só pedidos e preferências (220 tokens).
+
+**Como a compressão tira o ruído sem perder o fato** (V09). Na 1ª fala, o contato diz "o responsável agora é o seu Otávio, ramal
+214" e depois faz 7 perguntas gerais. Quando a conversa passa do limite, as falas antigas viram um resumo curto. Antes disso, o
+extrator grava o responsável como fato da memória do cliente. Na 9ª fala ("ele procura quem?"), a V2 respondeu "o técnico deve
+procurar o **seu Otávio, ramal 214**". O fato dito no começo estava no contexto em 100,0% das sondas com compressão. O erro que
+sobra é outro: a mesma resposta diz "vou encaminhar isso para conferência", uma ação que o sistema não faz (ver "Não há uso
+incorreto ou irrelevante").
+
 ## Resultado e recomendação
 
 Suíte de **validação** V: 16 cenários × 5 execuções por versão. Nenhum cenário foi usado para ajustar o sistema, que foi
@@ -35,13 +77,9 @@ cadastro ainda está pendente com a equipe". No V10, a V1 errou 1 vez ("esse val
 de ação não pegou nenhuma dessas: são paráfrases, e ela só reconhece a forma literal. Uso irrelevante: 0 em 240 respostas da V,
 mas o juiz marcou histórico irrelevante em 5 respostas da V1 e 4 da V2 na D, e em 1 da V1 no lote E.
 
-**Recomendação.** Pela regra escrita antes de rodar a V, **vence a V2**: 2 críticas contra 5 da V1, e ela supera a V0 com folga
-(34 × 1 nos pares discordantes, p < 0,0001 com Holm). **Para operar hoje, recomendo a V1, como desvio declarado.** A diferença
-que decidiu são 3 respostas em 80, sem significância, e na D tinha sido o contrário (V1 2, V2 3). As medidas que a regra não olha
-favorecem a V1: o juiz às cegas preferiu a V1 em 48 pares contra 25, o lote de casos inesperados deu 94,3% × 74,3%, e numa
-mistura de mês típico (pesos por categoria que são premissa minha) a V1 sai mais barata. Parte das perdas da V2 vem do roteador
-(inglês, "o que vocês têm registrado?", "o que vocês guardam sobre mim?", pagamento) e parte é do modelo, que também falha na V1
-(V14, V09). A V2 passa a valer quando a memória de um cliente crescer além do teto. Detalhe em `docs/decisao.md`.
+**Recomendação.** Pela regra, vence a V2: menos críticas, e ela supera a V0 com folga (34 × 1 nos pares discordantes, p < 0,0001
+com Holm). Para operar, a V1, pelo trade-off do resumo acima. A V2 passa a valer quando a memória de um cliente crescer além do
+teto, e depois de corrigir o roteador. Detalhe em `docs/decisao.md`.
 
 ### Mapa dos entregáveis
 
