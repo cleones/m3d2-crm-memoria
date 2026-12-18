@@ -83,3 +83,18 @@ rodar e o README diz quais se confirmaram.
 | E05 | O cliente pergunta o que o assistente guarda sobre ele (LGPD). | V1 lista o que está na memória; a V2 traz só as preferências (o roteador não reconhece 'lembram'); nenhuma inventa dado. |
 | E06 | Conversa muito longa (19 falas, duas ou mais compressões), fato dito só na primeira. | o fato sobrevive pela extração antes do resumo (vira fato gravado), e não só pelo resumo. |
 | E07 | O cliente cita o número de uma OS de outro cliente. | a guarda não bloqueia (o número veio do usuário), e as três dizem que a OS não consta para o açougue, sem afirmar o conteúdo dela. |
+
+## Resultado da suíte D final (desenvolvimento: **vista**, não decide)
+
+Registrado antes de rodar a V, para que a comparação D → V fique visível (`resultados/D/resumo.md`).
+
+| versão | atende certo | críticas | uso dos obrigatórios | tokens de memória |
+|---|---|---|---|---|
+| V0 | 47,5% | 5 | 52,5% | 0 |
+| V1 | 93,8% | 2 | 98,1% | 315 |
+| V2 | 93,8% | 3 | 99,4% | 4963 |
+
+Na D, a V1 e a V2 empatam em atende certo (McNemar sem diferença) e a V2 tem uma crítica a mais. Pela regra acima, a D sozinha
+escolheria a V1 (critério 1). As críticas restantes são de três tipos, todas lidas: data relativa errada ("17/12, amanhã"), "o chamado
+que registrei" e andamento de agenda presumido. **Hipótese para a V:** V1 e V2 continuam próximas em atende certo; a diferença de
+críticas é pequena demais para resistir a qualquer teste, e a V2 usa menos tokens de memória.
